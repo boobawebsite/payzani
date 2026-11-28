@@ -4746,26 +4746,9 @@
           <span class="opay-user-name" id="opayUserGreeting">Welcome to Payzani</span>
         </div>
         <div class="opay-top-actions">
-          <button class="opay-icon-btn" onclick="openWhatsAppSupport()" title="Customer Support">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-            </svg>
-          </button>
-          <button class="opay-icon-btn" onclick="showCustomAlert('Scan to Pay QR: Ready')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-          </button>
-          <button class="opay-icon-btn" onclick="showCustomAlert('No unread notifications')">
-            <span class="opay-notif-dot"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
+          <button type="button" id="payzaniHeaderInstallBtn" onclick="handlePwaInstallAction()" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(124, 58, 237, 0.16); border: 1px solid rgba(124, 58, 237, 0.45); color: #DDD6FE; font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="payzaniHeaderInstallText">Download App</span>
           </button>
         </div>
       </div>
@@ -15433,7 +15416,19 @@
         } catch(e) { return false; }
       }
 
+      function updateHeaderInstallButton() {
+        const btn = document.getElementById('payzaniHeaderInstallBtn');
+        const txt = document.getElementById('payzaniHeaderInstallText');
+        if (!btn || !txt) return;
+        if (isStandalone) {
+          btn.style.display = 'none';
+          return;
+        }
+        txt.textContent = isIos ? 'Add to Home Screen' : 'Download App';
+      }
+
       function configureAndShowPwaBanner() {
+        updateHeaderInstallButton();
         if (isStandalone || wasDismissedRecently()) return;
         if (!isIos && !isAndroid && !deferredPrompt) return;
 
@@ -15475,10 +15470,10 @@
 
       window.handlePwaInstallAction = async function() {
         if (isIos) {
+          const banner = document.getElementById('payzaniPwaBanner');
           const guide = document.getElementById('payzaniPwaIosGuide');
-          if (guide) {
-            guide.style.display = (guide.style.display === 'block') ? 'none' : 'block';
-          }
+          if (banner) banner.style.display = 'flex';
+          if (guide) guide.style.display = 'block';
           return;
         }
         if (deferredPrompt) {
@@ -15501,6 +15496,7 @@
       };
 
       window.addEventListener('DOMContentLoaded', () => {
+        updateHeaderInstallButton();
         setTimeout(configureAndShowPwaBanner, 1800);
       });
     })();
