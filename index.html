@@ -13412,8 +13412,8 @@
       }
 
       container.innerHTML = plans.map(p => `
-        <div style="background: #0B0B10; border: 1px solid #1E1E28; border-radius: 8px; padding: 8px 10px; display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr; align-items: center; gap: 6px; font-size: 11px;">
-          <div>
+        <div class="admin-pricing-plan-row" style="background: #0B0B10; border: 1px solid #1E1E28; border-radius: 8px; padding: 8px 10px; display: grid; grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); align-items: center; gap: 6px; font-size: 11px;">
+          <div class="admin-pricing-plan-meta" style="min-width: 0;">
             <div style="color: #FFFFFF; font-weight: 700;">${p.name}</div>
             <div style="color: #6B7280; font-size: 9px;">${p.validity} • Cost: ₦${p.apiCost}</div>
           </div>
@@ -13520,8 +13520,8 @@
             const floatBal = Number(a.wholesale_float) || 0;
             const statusColor = (a.status || 'Active').toLowerCase() === 'active' ? '#10B981' : '#F59E0B';
             return `
-              <div style="background: #14141C; border: 1px solid #22222E; border-radius: 9px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
-                <div>
+              <div style="background: #14141C; border: 1px solid #22222E; border-radius: 9px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+                <div style="min-width: 0; flex: 1 1 180px;">
                   <div style="color: #FFFFFF; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px;">
                     <span>${escapeHtml(agtName)}</span>
                     <span style="font-size: 8.5px; font-weight: 800; color: ${statusColor}; background: rgba(16, 185, 129, 0.12); padding: 1px 5px; border-radius: 3px;">${escapeHtml(a.status || 'Active')}</span>
@@ -15501,5 +15501,124 @@
       });
     })();
   </script>
+  <!-- Universal Mobile & All-Screen Responsiveness Safeguards -->
+  <style>
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    #mobile-opay-experience,
+    #mobile-opay-experience *,
+    .opay-subscreen,
+    .opay-sheet-body,
+    .opay-content-body,
+    .master-admin-section {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+    #mobile-opay-experience .opay-subscreen {
+      width: 100%;
+      overflow-x: hidden;
+    }
+    .opay-input-box {
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .opay-carrier-select-chip {
+      flex-shrink: 0;
+      max-width: 48%;
+    }
+    .opay-phone-input {
+      min-width: 0 !important;
+      width: 100% !important;
+      flex: 1 1 0% !important;
+    }
+    .opay-amount-pill {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    #boosterCategorySegmentBar,
+    #opay-screen-transactions *,
+    #opay-screen-rewards *,
+    #opay-screen-agent-dashboard *,
+    #opay-screen-admin * {
+      min-width: 0;
+    }
+    @media (max-width: 520px) {
+      .opay-amounts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .opay-top-bar {
+        padding: 12px 12px 8px 12px !important;
+        gap: 8px !important;
+      }
+      .opay-content-body {
+        padding: 0 12px 24px 12px !important;
+      }
+      .opay-input-box,
+      .opay-sub-banner,
+      .opay-voucher-bar {
+        margin-left: 12px !important;
+        margin-right: 12px !important;
+      }
+      .opay-sheet-body {
+        padding: 14px 12px 26px 12px !important;
+      }
+      .opay-sub-header {
+        padding: 12px !important;
+        gap: 8px !important;
+      }
+      .opay-sub-back-title {
+        font-size: 15px !important;
+        min-width: 0;
+      }
+      .opay-sub-back-title span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .admin-pricing-plan-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .admin-pricing-plan-row .admin-pricing-plan-meta {
+        grid-column: 1 / -1;
+      }
+      #opay-screen-admin > div[style*="grid-template-columns: repeat(4, 1fr)"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      #masterAdminSectionFees,
+      #masterAdminSectionPricing,
+      #masterAdminSectionAgents,
+      #masterAdminSectionGateways,
+      #masterAdminSectionAudit {
+        margin-left: 12px !important;
+        margin-right: 12px !important;
+      }
+      .payzani-auth-card {
+        width: 100% !important;
+        max-width: calc(100vw - 24px) !important;
+        padding: 20px 16px !important;
+      }
+    }
+    @media (max-width: 360px) {
+      .opay-user-name {
+        font-size: 14px !important;
+      }
+      .opay-balance-amount {
+        font-size: 24px !important;
+      }
+      #boosterCategorySegmentBar button {
+        font-size: 10.5px !important;
+        padding: 6px 2px !important;
+      }
+      .opay-pill-val {
+        font-size: 13px !important;
+      }
+    }
+  </style>
 </body>
 </html>
