@@ -5784,6 +5784,9 @@
         <button type="button" onclick="switchMasterAdminTab('pricing')" class="master-admin-tab-btn" id="tabBtnAdminPricing" style="flex-shrink: 0; background: #14141E; color: #9CA3AF; border: 1px solid #262638; font-size: 10.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;">
           Data &amp; Telecom Pricing
         </button>
+        <button type="button" onclick="switchMasterAdminTab('booster')" class="master-admin-tab-btn" id="tabBtnAdminBooster" style="flex-shrink: 0; background: #14141E; color: #9CA3AF; border: 1px solid #262638; font-size: 10.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;">
+          Social Booster
+        </button>
         <button type="button" onclick="switchMasterAdminTab('agents')" class="master-admin-tab-btn" id="tabBtnAdminAgents" style="flex-shrink: 0; background: #14141E; color: #9CA3AF; border: 1px solid #262638; font-size: 10.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;">
           Agent Outlets &amp; Floats
         </button>
@@ -5968,6 +5971,39 @@
           <button type="button" onclick="saveAdminPricingTariff()" style="width: 100%; background: linear-gradient(135deg, #10B981 0%, #059669 100%); border: none; color: #FFFFFF; font-size: 12px; font-weight: 800; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             <span>Save &amp; Apply Pricing Live</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+           TAB 2B: SOCIAL BOOSTER PRICING ENGINE
+      ======================================================================= -->
+      <div id="masterAdminSectionBooster" class="master-admin-section" style="display: none; margin: 0 16px 24px;">
+        <div style="background: #13131B; border: 1px solid #222230; border-radius: 14px; padding: 14px; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+            <div style="font-size: 12.5px; font-weight: 800; color: #FFFFFF;">Social Booster Pricing Engine</div>
+            <span style="font-size: 9.5px; color: #EC4899; font-weight: 700; background: rgba(236,72,153,0.15); border: 1px solid rgba(236,72,153,0.3); padding: 2px 6px; border-radius: 8px;">JAP LIVE</span>
+          </div>
+          <div style="font-size: 11px; color: #9CA3AF; margin-bottom: 12px;">Configure selling prices, quantities, and JAP service IDs for each social platform.</div>
+
+          <!-- Platform Tabs -->
+          <div style="display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; padding-bottom: 2px;">
+            <button type="button" onclick="selectAdminBoosterPlatform('Instagram')" class="admin-booster-plat-btn active" id="adminBoosterPlat_Instagram" style="flex-shrink: 0; background: #EC4899; color: #FFF; border: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer;">Instagram</button>
+            <button type="button" onclick="selectAdminBoosterPlatform('TikTok')" class="admin-booster-plat-btn" id="adminBoosterPlat_TikTok" style="flex-shrink: 0; background: #14141E; color: #9CA3AF; border: 1px solid #262638; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer;">TikTok</button>
+            <button type="button" onclick="selectAdminBoosterPlatform('YouTube')" class="admin-booster-plat-btn" id="adminBoosterPlat_YouTube" style="flex-shrink: 0; background: #14141E; color: #9CA3AF; border: 1px solid #262638; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer;">YouTube</button>
+            <button type="button" onclick="selectAdminBoosterPlatform('Facebook')" class="admin-booster-plat-btn" id="adminBoosterPlat_Facebook" style="flex-shrink: 0; background: #14141E; color: #9CA3AF; border: 1px solid #262638; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer;">Facebook</button>
+            <button type="button" onclick="selectAdminBoosterPlatform('X / Twitter')" class="admin-booster-plat-btn" id="adminBoosterPlat_XTwitter" style="flex-shrink: 0; background: #14141E; color: #9CA3AF; border: 1px solid #262638; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer;">X / Twitter</button>
+          </div>
+
+          <!-- Dynamic Booster Plans Container -->
+          <div id="adminBoosterPlansContainer" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
+            <!-- Dynamically populated by renderAdminBoosterPlans() -->
+          </div>
+
+          <!-- Save Booster Pricing Button -->
+          <button type="button" onclick="saveAdminBoosterPricing()" style="width: 100%; background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%); border: none; color: #FFFFFF; font-size: 12px; font-weight: 800; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Save &amp; Apply Booster Pricing Live</span>
           </button>
         </div>
       </div>
@@ -13078,6 +13114,7 @@
 
         // 7. Render Sub-views
         renderAdminPricingPlans();
+        if (typeof renderAdminBoosterPlans === 'function') renderAdminBoosterPlans();
         renderMasterAgentsList();
         renderMasterGateways();
         renderMasterAuditFeed();
@@ -13200,14 +13237,14 @@
 
     function switchMasterAdminTab(tabKey) {
       activeAdminTab = tabKey;
-      const tabs = ['fees', 'pricing', 'agents', 'gateways', 'audit'];
+      const tabs = ['fees', 'pricing', 'booster', 'agents', 'gateways', 'audit'];
       tabs.forEach(t => {
         const btn = document.getElementById('tabBtnAdmin' + t.charAt(0).toUpperCase() + t.slice(1));
         const sec = document.getElementById('masterAdminSection' + t.charAt(0).toUpperCase() + t.slice(1));
         if (btn) {
           if (t === tabKey) {
             btn.classList.add('active');
-            btn.style.background = '#7C3AED';
+            btn.style.background = (t === 'booster') ? '#EC4899' : '#7C3AED';
             btn.style.color = '#FFFFFF';
             btn.style.border = 'none';
           } else {
@@ -13221,6 +13258,96 @@
           sec.style.display = (t === tabKey) ? 'block' : 'none';
         }
       });
+      if (tabKey === 'booster' && typeof renderAdminBoosterPlans === 'function') {
+        renderAdminBoosterPlans();
+      }
+    }
+
+    let currentAdminBoosterPlatform = 'Instagram';
+
+    function selectAdminBoosterPlatform(plat) {
+      currentAdminBoosterPlatform = plat;
+      ['Instagram', 'TikTok', 'YouTube', 'Facebook', 'X / Twitter'].forEach(p => {
+        const btnId = 'adminBoosterPlat_' + (p === 'X / Twitter' ? 'XTwitter' : p);
+        const btn = document.getElementById(btnId);
+        if (btn) {
+          if (p === plat) {
+            btn.style.background = '#EC4899';
+            btn.style.color = '#FFF';
+            btn.style.border = 'none';
+          } else {
+            btn.style.background = '#14141E';
+            btn.style.color = '#9CA3AF';
+            btn.style.border = '1px solid #262638';
+          }
+        }
+      });
+      renderAdminBoosterPlans();
+    }
+
+    function renderAdminBoosterPlans() {
+      const container = document.getElementById('adminBoosterPlansContainer');
+      if (!container) return;
+
+      const cfg = getMasterAdminConfig();
+      const plans = (cfg.boosterPricing && cfg.boosterPricing[currentAdminBoosterPlatform]) || [];
+
+      if (!plans.length) {
+        container.innerHTML = '<div style="color: #9CA3AF; font-size: 11px; text-align: center; padding: 16px;">No packages configured for ' + escapeHtml(currentAdminBoosterPlatform) + '.</div>';
+        return;
+      }
+
+      container.innerHTML = plans.map(p => `
+        <div class="admin-pricing-plan-row" style="background: #0B0B10; border: 1px solid #1E1E28; border-radius: 8px; padding: 8px 10px; display: grid; grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); align-items: center; gap: 6px; font-size: 11px;">
+          <div class="admin-pricing-plan-meta" style="min-width: 0;">
+            <div style="color: #FFFFFF; font-weight: 700;">${escapeHtml(p.name)}</div>
+            <div style="color: #EC4899; font-size: 9px; text-transform: capitalize;">${escapeHtml(p.category || p.type || '')}</div>
+          </div>
+          <div>
+            <div style="font-size: 8px; color: #9CA3AF;">Original <s>MSRP</s></div>
+            <input type="number" id="mob_booster_orig_${p.id}" value="${p.origPrice || Math.round(Number(p.retailPrice) * 1.5)}" style="width: 100%; background: #14141C; border: 1px solid #252536; color: #9CA3AF; text-decoration: line-through; font-size: 10.5px; padding: 3px 6px; border-radius: 4px;" />
+          </div>
+          <div>
+            <div style="font-size: 8px; color: #9CA3AF;">Selling (₦)</div>
+            <input type="number" id="mob_booster_retail_${p.id}" value="${p.retailPrice}" style="width: 100%; background: #14141C; border: 1px solid #252536; color: #60A5FA; font-size: 10.5px; font-weight: 800; padding: 3px 6px; border-radius: 4px;" />
+          </div>
+          <div>
+            <div style="font-size: 8px; color: #9CA3AF;">Quantity</div>
+            <input type="number" id="mob_booster_qty_${p.id}" value="${p.qty || 1000}" style="width: 100%; background: #14141C; border: 1px solid #252536; color: #34D399; font-size: 10.5px; font-weight: 800; padding: 3px 6px; border-radius: 4px;" />
+          </div>
+          <div>
+            <div style="font-size: 8px; color: #9CA3AF;">JAP Service ID</div>
+            <input type="text" id="mob_booster_svc_${p.id}" value="${p.serviceId || '4108'}" style="width: 100%; background: #14141C; border: 1px solid #252536; color: #FFF; font-size: 10.5px; padding: 3px 6px; border-radius: 4px;" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function saveAdminBoosterPricing() {
+      const cfg = getMasterAdminConfig();
+      const plans = (cfg.boosterPricing && cfg.boosterPricing[currentAdminBoosterPlatform]) || [];
+
+      plans.forEach(p => {
+        const origEl = document.getElementById('mob_booster_orig_' + p.id);
+        const retEl = document.getElementById('mob_booster_retail_' + p.id);
+        const qtyEl = document.getElementById('mob_booster_qty_' + p.id);
+        const svcEl = document.getElementById('mob_booster_svc_' + p.id);
+        if (origEl && origEl.value) p.origPrice = Number(origEl.value);
+        if (retEl && retEl.value) p.retailPrice = Number(retEl.value);
+        if (qtyEl && qtyEl.value) p.qty = Number(qtyEl.value);
+        if (svcEl && svcEl.value) p.serviceId = svcEl.value.trim();
+      });
+
+      await saveMasterAdminConfig(cfg);
+
+      if (typeof renderCustomerBoosterPlans === 'function') {
+        renderCustomerBoosterPlans();
+      }
+      if (typeof renderDeskBoosterPlans === 'function') {
+        renderDeskBoosterPlans();
+      }
+
+      showCustomAlert('Social Booster pricing for ' + currentAdminBoosterPlatform + ' saved live to database!');
     }
 
     async function saveMasterFeeSettings() {
