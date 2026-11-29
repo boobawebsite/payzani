@@ -12640,27 +12640,27 @@
       currentAdminPricingNetwork: 'mtn',
       dataPricing: {
         mtn: [
-          { id: 'mtn_500m', name: '500MB SME', validity: '30 Days', apiCost: 115, agentPrice: 125, retailPrice: 150 },
-          { id: 'mtn_1gb',  name: '1.0GB SME', validity: '30 Days', apiCost: 235, agentPrice: 255, retailPrice: 280 },
-          { id: 'mtn_2gb',  name: '2.0GB SME', validity: '30 Days', apiCost: 470, agentPrice: 510, retailPrice: 560 },
-          { id: 'mtn_3gb',  name: '3.0GB SME', validity: '30 Days', apiCost: 705, agentPrice: 765, retailPrice: 840 },
-          { id: 'mtn_5gb',  name: '5.0GB SME', validity: '30 Days', apiCost: 1175, agentPrice: 1275, retailPrice: 1400 },
-          { id: 'mtn_10gb', name: '10.0GB SME', validity: '30 Days', apiCost: 2350, agentPrice: 2550, retailPrice: 2800 }
+          { id: 'mtn_500m', plan_id: '14', name: '500MB SME', validity: '30 Days', apiCost: 260, agentPrice: 270, retailPrice: 290 },
+          { id: 'mtn_1gb',  plan_id: '15', name: '1.0GB SME', validity: '30 Days', apiCost: 415, agentPrice: 430, retailPrice: 450 },
+          { id: 'mtn_2gb',  plan_id: '16', name: '2.0GB SME', validity: '30 Days', apiCost: 830, agentPrice: 860, retailPrice: 900 },
+          { id: 'mtn_3gb',  plan_id: '17', name: '3.0GB SME', validity: '30 Days', apiCost: 1245, agentPrice: 1290, retailPrice: 1350 },
+          { id: 'mtn_5gb',  plan_id: '18', name: '5.0GB SME', validity: '30 Days', apiCost: 2075, agentPrice: 2150, retailPrice: 2250 },
+          { id: 'mtn_10gb', plan_id: '291', name: '10.0GB SME', validity: '30 Days', apiCost: 4500, agentPrice: 4650, retailPrice: 4800 }
         ],
         airtel: [
-          { id: 'airtel_500m', name: '500MB CG', validity: '30 Days', apiCost: 120, agentPrice: 130, retailPrice: 160 },
-          { id: 'airtel_1gb',  name: '1.0GB CG', validity: '30 Days', apiCost: 240, agentPrice: 260, retailPrice: 285 },
-          { id: 'airtel_2gb',  name: '2.0GB CG', validity: '30 Days', apiCost: 480, agentPrice: 520, retailPrice: 570 },
-          { id: 'airtel_5gb',  name: '5.0GB CG', validity: '30 Days', apiCost: 1200, agentPrice: 1300, retailPrice: 1425 }
+          { id: 'airtel_500m', plan_id: '89', name: '500MB CG', validity: '7 Days', apiCost: 500, agentPrice: 520, retailPrice: 550 },
+          { id: 'airtel_1gb',  plan_id: '90', name: '1.0GB CG', validity: '7 Days', apiCost: 830, agentPrice: 860, retailPrice: 900 },
+          { id: 'airtel_2gb',  plan_id: '92', name: '2.0GB CG', validity: '30 Days', apiCost: 1500, agentPrice: 1550, retailPrice: 1620 },
+          { id: 'airtel_5gb',  plan_id: '96', name: '6.0GB CG', validity: '7 Days', apiCost: 2500, agentPrice: 2580, retailPrice: 2700 }
         ],
         glo: [
-          { id: 'glo_1gb', name: '1.0GB Direct', validity: '30 Days', apiCost: 225, agentPrice: 245, retailPrice: 270 },
-          { id: 'glo_2gb', name: '2.0GB Direct', validity: '30 Days', apiCost: 450, agentPrice: 490, retailPrice: 540 },
-          { id: 'glo_5gb', name: '5.0GB Direct', validity: '30 Days', apiCost: 1125, agentPrice: 1225, retailPrice: 1350 }
+          { id: 'glo_1gb', plan_id: '63', name: '1.0GB Direct', validity: '30 Days', apiCost: 420, agentPrice: 440, retailPrice: 470 },
+          { id: 'glo_2gb', plan_id: '64', name: '2.0GB Direct', validity: '30 Days', apiCost: 840, agentPrice: 880, retailPrice: 940 },
+          { id: 'glo_5gb', plan_id: '70', name: '5.0GB Direct', validity: '30 Days', apiCost: 2100, agentPrice: 2180, retailPrice: 2300 }
         ],
         mobile9: [
-          { id: '9mob_1gb', name: '1.0GB SME', validity: '30 Days', apiCost: 210, agentPrice: 230, retailPrice: 260 },
-          { id: '9mob_2gb', name: '2.0GB SME', validity: '30 Days', apiCost: 420, agentPrice: 460, retailPrice: 520 }
+          { id: '9mob_1gb', plan_id: '129', name: '1.0GB SME', validity: '30 Days', apiCost: 515, agentPrice: 535, retailPrice: 560 },
+          { id: '9mob_2gb', plan_id: '131', name: '2.0GB SME', validity: '30 Days', apiCost: 1030, agentPrice: 1070, retailPrice: 1120 }
         ]
       },
       airtimeDiscounts: {
@@ -14556,7 +14556,14 @@
           };
           const cName = (carrierObj.name || 'mtn').toLowerCase();
           const provId = provMap[cName] || provMap['mtn'];
-          const planId = (window.opayCurrentDataPlan && window.opayCurrentDataPlan.plan_id) || '14';
+          const PAIRGATE_PLAN_ID_MAP = {
+            mtn_500m: '14', mtn_1gb: '15', mtn_2gb: '16', mtn_3gb: '17', mtn_5gb: '18', mtn_10gb: '291',
+            airtel_500m: '89', airtel_1gb: '90', airtel_2gb: '92', airtel_5gb: '96',
+            glo_1gb: '63', glo_2gb: '64', glo_5gb: '70',
+            '9mob_1gb': '129', '9mob_2gb': '131'
+          };
+          const rawPlanId = (window.opayCurrentDataPlan && (window.opayCurrentDataPlan.plan_id || window.opayCurrentDataPlan.id)) || '14';
+          const planId = PAIRGATE_PLAN_ID_MAP[rawPlanId] || String(rawPlanId);
 
           pRes = await fetch('https://pairgate.com/api/v1/data/purchase', {
             method: 'POST',
