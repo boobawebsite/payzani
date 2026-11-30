@@ -14937,15 +14937,35 @@
         let japError = null;
         const boosterPlan = window.opayCurrentBoosterPlan || { planName: '1,000 Followers', qty: 1000, price: 1200 };
         const platNameEl = document.getElementById('opayBoosterCarrierName') || document.getElementById('opay-booster-platform-name');
-        const platformName = platNameEl ? platNameEl.innerText : 'Instagram';
+        const platformName = (typeof currentCustomerBoosterPlatform !== 'undefined' && currentCustomerBoosterPlatform) ? currentCustomerBoosterPlatform : (platNameEl ? platNameEl.innerText : 'Instagram');
         const japKey = (MASTER_ADMIN_CACHE.jap && MASTER_ADMIN_CACHE.jap.api_key) || '2756c5a7df54b14d22cf0ae579199219';
 
-        const platDomain = platformName.toLowerCase().includes('twitter') ? 'x.com' : (platformName.toLowerCase().replace(/[^a-z]/g, '') + '.com');
+        let normalizedLink = recipient.trim();
+        if (!/^https?:\/\//i.test(normalizedLink)) {
+          if (/^(www\.)?(youtube\.com|youtu\.be|instagram\.com|tiktok\.com|facebook\.com|fb\.com|x\.com|twitter\.com)\//i.test(normalizedLink)) {
+            normalizedLink = 'https://' + normalizedLink;
+          } else {
+            const handle = normalizedLink.replace(/^@+/, '');
+            const pLower = platformName.toLowerCase();
+            if (pLower.includes('youtube')) {
+              normalizedLink = 'https://www.youtube.com/@' + handle;
+            } else if (pLower.includes('tiktok')) {
+              normalizedLink = 'https://www.tiktok.com/@' + handle;
+            } else if (pLower.includes('twitter')) {
+              normalizedLink = 'https://x.com/' + handle;
+            } else if (pLower.includes('facebook')) {
+              normalizedLink = 'https://www.facebook.com/' + handle;
+            } else {
+              normalizedLink = 'https://www.instagram.com/' + handle;
+            }
+          }
+        }
+
         const japParams = new URLSearchParams({
           key: japKey,
           action: 'add',
           service: String(boosterPlan.serviceId || '6330'),
-          link: recipient.startsWith('http') ? recipient : 'https://' + platDomain + '/' + recipient.replace(/^@/, ''),
+          link: normalizedLink,
           quantity: String(boosterPlan.qty || 1000)
         });
 
