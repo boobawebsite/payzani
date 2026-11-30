@@ -15016,8 +15016,33 @@
       let pairgateError = null;
       let pairgateTokenDetail = '';
       const pairgateKey = (getMasterAdminConfig().pairgateApiKey) || 'PG_live_EOcMT8SDNPGBIon7TOrQyndTSAFFJE47m3LHmdh8Gygmi';
-      const cleanPhone = recipient.replace(/\D/g, '');
+      let cleanPhone = recipient.replace(/\D/g, '');
+      if (cleanPhone.startsWith('234') && cleanPhone.length === 13) {
+        cleanPhone = '0' + cleanPhone.slice(3);
+      } else if (cleanPhone.length === 10 && !cleanPhone.startsWith('0')) {
+        cleanPhone = '0' + cleanPhone;
+      }
       const refId = 'PZ-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+
+      async function callPairgateEndpoint(ep, payload) {
+        const useProxy = (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1');
+        if (useProxy) {
+          return await fetch('/api/pairgate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ endpoint: ep, apiKey: pairgateKey, payload: payload })
+          });
+        }
+        return await fetch('https://pairgate.com/api/v1/' + ep, {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + pairgateKey,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+      }
 
       try {
         let pRes = null;
@@ -15035,18 +15060,11 @@
           else if (cName.includes('glo')) provKey = 'glo';
           const provId = airtimeProvMap[provKey];
 
-          pRes = await fetch('https://pairgate.com/api/v1/airtime/purchase', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + pairgateKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              provider_id: provId,
-              amount: Number(amount),
-              recipient: cleanPhone,
-              reference: refId
-            })
+          pRes = await callPairgateEndpoint('airtime/purchase', {
+            provider_id: provId,
+            amount: Number(amount),
+            recipient: cleanPhone,
+            reference: refId
           });
         } else if (serviceName === 'Data' || serviceName === 'Mobile Data') {
           const provMap = {
@@ -15066,18 +15084,11 @@
           const rawPlanId = (window.opayCurrentDataPlan && (window.opayCurrentDataPlan.plan_id || window.opayCurrentDataPlan.id)) || '14';
           const planId = PAIRGATE_PLAN_ID_MAP[rawPlanId] || String(rawPlanId);
 
-          pRes = await fetch('https://pairgate.com/api/v1/data/purchase', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + pairgateKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              provider_id: provId,
-              plan_id: String(planId),
-              recipient: cleanPhone,
-              reference: refId
-            })
+          pRes = await callPairgateEndpoint('data/purchase', {
+            provider_id: provId,
+            plan_id: String(planId),
+            recipient: cleanPhone,
+            reference: refId
           });
         } else if (serviceName === 'Education') {
           const eduPlan = currentEducationPlan || { provider_id: 'waec', quantity: 1, name: 'WAEC Result Checker' };
@@ -15089,17 +15100,10 @@
           };
           const eduKey = String(eduPlan.provider_id || 'waec').toLowerCase();
           const eduProvId = eduProvMap[eduKey] || eduProvMap['waec'];
-          pRes = await fetch('https://pairgate.com/api/v1/education/purchase', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + pairgateKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              provider_id: eduProvId,
-              quantity: Number(eduPlan.quantity || 1),
-              reference: refId
-            })
+          pRes = await callPairgateEndpoint('education/purchase', {
+            provider_id: eduProvId,
+            quantity: Number(eduPlan.quantity || 1),
+            reference: refId
           });
         } else if (serviceName === 'TV' || serviceName === 'TV Subscription') {
           const tvProvMap = {
@@ -15113,18 +15117,11 @@
           const scInp = document.getElementById('opay-tv-smartcard');
           const scVal = (overrides && overrides.recipient) ? overrides.recipient : (scInp ? scInp.value.trim() : '');
           const tvPlan = window.opayCurrentTvPlan || { id: 'padi', name: 'DStv Padi' };
-          pRes = await fetch('https://pairgate.com/api/v1/tv/purchase', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + pairgateKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              provider_id: tvProvId,
-              smartcard_number: scVal,
-              plan_id: String(tvPlan.id || tvPlan.name),
-              reference: refId
-            })
+          pRes = await callPairgateEndpoint('cable/purchase', {
+            provider_id: tvProvId,
+            smartcard: scVal,
+            plan_id: String(tvPlan.id || tvPlan.name),
+            reference: refId
           });
         } else if (serviceName === 'Betting' || serviceName === 'Betting Topup') {
           const betProvMap = {
@@ -15150,32 +15147,18 @@
           const betProvId = betProvMap[betKey] || betProvMap['sportybet'];
           const betInp = document.getElementById('opay-bet-userid');
           const betVal = (overrides && overrides.recipient) ? overrides.recipient : (betInp ? betInp.value.trim() : '');
-          pRes = await fetch('https://pairgate.com/api/v1/bet/purchase', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + pairgateKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              provider_id: betProvId,
-              customer_id: betVal,
-              amount: Number(amount),
-              reference: refId
-            })
+          pRes = await callPairgateEndpoint('bet/purchase', {
+            provider_id: betProvId,
+            customer_id: betVal,
+            amount: Number(amount),
+            reference: refId
           });
         } else if (serviceName === 'Electricity') {
-          pRes = await fetch('https://pairgate.com/api/v1/electricity/purchase', {
-            method: 'POST',
-            headers: {
-              'Authorization': 'Bearer ' + pairgateKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              provider_id: 'ekedc',
-              meter_number: recipient,
-              amount: Number(amount),
-              reference: refId
-            })
+          pRes = await callPairgateEndpoint('electricity/purchase', {
+            provider_id: 'ekedc',
+            meter_number: recipient,
+            amount: Number(amount),
+            reference: refId
           });
         }
 
