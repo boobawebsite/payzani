@@ -14529,11 +14529,18 @@
       try {
         let pRes = null;
         if (serviceName === 'Airtime') {
-          let prov = (carrierObj.name || 'MTN').toUpperCase();
-          if (prov.includes('9MOBILE') || prov.includes('ETISALAT')) prov = '9MOBILE';
-          else if (prov.includes('AIRTEL')) prov = 'AIRTEL';
-          else if (prov.includes('GLO')) prov = 'GLO';
-          else prov = 'MTN';
+          const airtimeProvMap = {
+            'mtn': 'f8efc71a-4dfe-11f1-b9ca-98e8d4b7dfa9',
+            'glo': 'f8efc7e5-4dfe-11f1-b9ca-98e8d4b7dfa9',
+            'airtel': 'f8efc995-4dfe-11f1-b9ca-98e8d4b7dfa9',
+            '9mobile': 'f8efca7b-4dfe-11f1-b9ca-98e8d4b7dfa9'
+          };
+          const cName = (carrierObj.name || 'mtn').toLowerCase();
+          let provKey = 'mtn';
+          if (cName.includes('9mobile') || cName.includes('etisalat')) provKey = '9mobile';
+          else if (cName.includes('airtel')) provKey = 'airtel';
+          else if (cName.includes('glo')) provKey = 'glo';
+          const provId = airtimeProvMap[provKey];
 
           pRes = await fetch('https://pairgate.com/api/v1/airtime/purchase', {
             method: 'POST',
@@ -14542,7 +14549,7 @@
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              provider_id: prov,
+              provider_id: provId,
               amount: Number(amount),
               recipient: cleanPhone,
               reference: refId
@@ -14581,6 +14588,14 @@
           });
         } else if (serviceName === 'Education') {
           const eduPlan = currentEducationPlan || { provider_id: 'waec', quantity: 1, name: 'WAEC Result Checker' };
+          const eduProvMap = {
+            'waec': '232d45b9-4e06-11f1-b9ca-98e8d4b7dfa9',
+            'neco': '232d4867-4e06-11f1-b9ca-98e8d4b7dfa9',
+            'nabt': '232d48dc-4e06-11f1-b9ca-98e8d4b7dfa9',
+            'nabteb': '232d48dc-4e06-11f1-b9ca-98e8d4b7dfa9'
+          };
+          const eduKey = String(eduPlan.provider_id || 'waec').toLowerCase();
+          const eduProvId = eduProvMap[eduKey] || eduProvMap['waec'];
           pRes = await fetch('https://pairgate.com/api/v1/education/purchase', {
             method: 'POST',
             headers: {
@@ -14588,41 +14603,68 @@
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              provider_id: eduPlan.provider_id || 'waec',
+              provider_id: eduProvId,
               quantity: Number(eduPlan.quantity || 1),
               reference: refId
             })
           });
         } else if (serviceName === 'TV' || serviceName === 'TV Subscription') {
-          const tvProv = (window.currentTvProviderId || 'dstv').toLowerCase();
+          const tvProvMap = {
+            'dstv': 'f8efeab3-4dfe-11f1-b9ca-98e8d4b7dfa9',
+            'gotv': 'f8efeb37-4dfe-11f1-b9ca-98e8d4b7dfa9',
+            'startimes': 'f8efebb4-4dfe-11f1-b9ca-98e8d4b7dfa9',
+            'showmax': 'f8efec25-4dfe-11f1-b9ca-98e8d4b7dfa9'
+          };
+          const tvKey = (window.currentTvProviderId || 'dstv').toLowerCase();
+          const tvProvId = tvProvMap[tvKey] || tvProvMap['dstv'];
           const scInp = document.getElementById('opay-tv-smartcard');
           const scVal = (overrides && overrides.recipient) ? overrides.recipient : (scInp ? scInp.value.trim() : '');
           const tvPlan = window.opayCurrentTvPlan || { id: 'padi', name: 'DStv Padi' };
-          pRes = await fetch('https://pairgate.com/api/v1/cable/purchase', {
+          pRes = await fetch('https://pairgate.com/api/v1/tv/purchase', {
             method: 'POST',
             headers: {
               'Authorization': 'Bearer ' + pairgateKey,
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              provider_id: tvProv,
+              provider_id: tvProvId,
               smartcard_number: scVal,
               plan_id: String(tvPlan.id || tvPlan.name),
               reference: refId
             })
           });
         } else if (serviceName === 'Betting' || serviceName === 'Betting Topup') {
-          const betProv = (window.currentBettingProviderId || 'sportybet').toLowerCase();
+          const betProvMap = {
+            'sportybet': 'c5b1c4f5-6bbe-11f1-b174-98e8d4b7dfa9',
+            'bet9ja': 'c5b1c72e-6bbe-11f1-b174-98e8d4b7dfa9',
+            'betking': 'c5b1c6b3-6bbe-11f1-b174-98e8d4b7dfa9',
+            'betway': 'c5b1c635-6bbe-11f1-b174-98e8d4b7dfa9',
+            'msport': 'c5b1b9a6-6bbe-11f1-b174-98e8d4b7dfa9',
+            'nairabet': 'c5b1c7a7-6bbe-11f1-b174-98e8d4b7dfa9',
+            'bangbet': 'c5b1bebf-6bbe-11f1-b174-98e8d4b7dfa9',
+            'merrybet': 'c5b1c5b2-6bbe-11f1-b174-98e8d4b7dfa9',
+            'accessbet': 'c5b1b439-6bbe-11f1-b174-98e8d4b7dfa9',
+            'betbaba': 'c5b1b846-6bbe-11f1-b174-98e8d4b7dfa9',
+            'surebet': 'c5b1ba2e-6bbe-11f1-b174-98e8d4b7dfa9',
+            'hallabet': 'c5b1baab-6bbe-11f1-b174-98e8d4b7dfa9',
+            'cloudbet': 'c5b1bcb8-6bbe-11f1-b174-98e8d4b7dfa9',
+            'betland': 'c5b1bd3a-6bbe-11f1-b174-98e8d4b7dfa9',
+            'supabet': 'c5b1bdbb-6bbe-11f1-b174-98e8d4b7dfa9',
+            'naijabet': 'c5b1be3b-6bbe-11f1-b174-98e8d4b7dfa9',
+            'frapapa': 'c5b1bc37-6bbe-11f1-b174-98e8d4b7dfa9'
+          };
+          const betKey = (window.currentBettingProviderId || 'sportybet').toLowerCase().replace(/[^a-z0-9]/g, '');
+          const betProvId = betProvMap[betKey] || betProvMap['sportybet'];
           const betInp = document.getElementById('opay-bet-userid');
           const betVal = (overrides && overrides.recipient) ? overrides.recipient : (betInp ? betInp.value.trim() : '');
-          pRes = await fetch('https://pairgate.com/api/v1/betting/purchase', {
+          pRes = await fetch('https://pairgate.com/api/v1/bet/purchase', {
             method: 'POST',
             headers: {
               'Authorization': 'Bearer ' + pairgateKey,
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              provider_id: betProv,
+              provider_id: betProvId,
               customer_id: betVal,
               amount: Number(amount),
               reference: refId
