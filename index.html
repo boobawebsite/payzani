@@ -10032,7 +10032,7 @@
       const allPlans = (cfg.dataPricing && cfg.dataPricing[netKey]) || [];
       const activeCat = window.currentCustomerDataCategory || 'hot';
       let plans = allPlans;
-      if (netKey === 'mtn') {
+      if (netKey === 'mtn' || netKey === 'glo') {
         if (activeCat === 'hot') {
           plans = allPlans.filter(p => p.hot);
         } else {
@@ -12724,9 +12724,77 @@
           { id: 'airtel_5gb',  plan_id: '96', name: '6.0GB CG', validity: '7 Days', apiCost: 2500, agentPrice: 2580, retailPrice: 2700 }
         ],
         glo: [
-          { id: 'glo_1gb', plan_id: '63', name: '1.0GB Direct', validity: '30 Days', apiCost: 420, agentPrice: 440, retailPrice: 470 },
-          { id: 'glo_2gb', plan_id: '64', name: '2.0GB Direct', validity: '30 Days', apiCost: 840, agentPrice: 880, retailPrice: 940 },
-          { id: 'glo_5gb', plan_id: '70', name: '5.0GB Direct', validity: '30 Days', apiCost: 2100, agentPrice: 2180, retailPrice: 2300 }
+          { id: 'glo_pg_59', plan_id: '59', name: '200MB (CG)', validity: '14 Days', category: 'weekly', hot: true, apiCost: 92, agentPrice: 100, retailPrice: 110, originalPrice: 130 },
+          { id: 'glo_pg_60', plan_id: '60', name: '500MB (CG)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 215, agentPrice: 225, retailPrice: 235, originalPrice: 280 },
+          { id: 'glo_pg_61', plan_id: '61', name: '1GB (CG)', validity: '3 Days', category: 'daily', hot: true, apiCost: 358, agentPrice: 375, retailPrice: 390, originalPrice: 470 },
+          { id: 'glo_pg_62', plan_id: '62', name: '1GB CG', validity: '7 Days', category: 'weekly', hot: true, apiCost: 383, agentPrice: 400, retailPrice: 415, originalPrice: 490 },
+          { id: 'glo_1gb', plan_id: '63', name: '1GB CG', validity: '30 Days', category: 'monthly', hot: true, apiCost: 420, agentPrice: 440, retailPrice: 455, originalPrice: 540 },
+          { id: 'glo_2gb', plan_id: '64', name: '2GB CG', validity: '30 Days', category: 'monthly', hot: true, apiCost: 840, agentPrice: 875, retailPrice: 910, originalPrice: 1080 },
+          { id: 'glo_pg_65', plan_id: '65', name: '3GB CG', validity: '3 Days', category: 'daily', hot: true, apiCost: 1125, agentPrice: 1170, retailPrice: 1215, originalPrice: 1440 },
+          { id: 'glo_pg_66', plan_id: '66', name: '3GB CG', validity: '7 Days', category: 'weekly', hot: true, apiCost: 1185, agentPrice: 1235, retailPrice: 1280, originalPrice: 1520 },
+          { id: 'glo_pg_67', plan_id: '67', name: '3GB CG', validity: '30 Days', category: 'monthly', hot: true, apiCost: 1260, agentPrice: 1315, retailPrice: 1365, originalPrice: 1620 },
+          { id: 'glo_pg_68', plan_id: '68', name: '5GB CG', validity: '3 Days', category: 'daily', hot: true, apiCost: 1875, agentPrice: 1950, retailPrice: 2030, originalPrice: 2400 },
+          { id: 'glo_pg_69', plan_id: '69', name: '5GB CG', validity: '7 Days', category: 'weekly', hot: true, apiCost: 1976, agentPrice: 2060, retailPrice: 2135, originalPrice: 2520 },
+          { id: 'glo_5gb', plan_id: '70', name: '5GB CG', validity: '30 Days', category: 'monthly', hot: true, apiCost: 2100, agentPrice: 2185, retailPrice: 2270, originalPrice: 2680 },
+          { id: 'glo_pg_71', plan_id: '71', name: '10GB CG', validity: '30 Days', category: 'monthly', hot: true, apiCost: 4200, agentPrice: 4370, retailPrice: 4540, originalPrice: 5360 },
+          { id: 'glo_pg_220', plan_id: '220', name: '135MB Social Bundle', validity: '3 Days', category: 'daily', hot: false, apiCost: 50, agentPrice: 55, retailPrice: 65, originalPrice: 80 },
+          { id: 'glo_pg_255', plan_id: '255', name: '45MB', validity: '1 Day', category: 'daily', hot: false, apiCost: 50, agentPrice: 55, retailPrice: 65, originalPrice: 80 },
+          { id: 'glo_pg_222', plan_id: '222', name: '350MB Night Plan', validity: '1 Day', category: 'daily', hot: false, apiCost: 60, agentPrice: 65, retailPrice: 75, originalPrice: 90 },
+          { id: 'glo_pg_219', plan_id: '219', name: '335MB Social Bundle', validity: '7 Days', category: 'weekly', hot: false, apiCost: 100, agentPrice: 105, retailPrice: 110, originalPrice: 130 },
+          { id: 'glo_pg_268', plan_id: '268', name: '125MB (120MB + 5MB Night)', validity: '1 Day', category: 'daily', hot: false, apiCost: 100, agentPrice: 105, retailPrice: 110, originalPrice: 130 },
+          { id: 'glo_pg_228', plan_id: '228', name: '245MB Campus Booster (240MB + 5MB Night)', validity: '1 Day', category: 'daily', hot: false, apiCost: 100, agentPrice: 105, retailPrice: 110, originalPrice: 130 },
+          { id: 'glo_pg_256', plan_id: '256', name: '300MB (myg Social Bundle)', validity: '1 Day', category: 'daily', hot: false, apiCost: 100, agentPrice: 105, retailPrice: 110, originalPrice: 130 },
+          { id: 'glo_pg_221', plan_id: '221', name: '750MB Night Plan', validity: '1 Day', category: 'daily', hot: false, apiCost: 120, agentPrice: 125, retailPrice: 130, originalPrice: 160 },
+          { id: 'glo_pg_252', plan_id: '252', name: '875MB Weekend', validity: '2 Days', category: 'daily', hot: false, apiCost: 200, agentPrice: 210, retailPrice: 220, originalPrice: 260 },
+          { id: 'glo_pg_267', plan_id: '267', name: '275MB (250MB + 25MB Night)', validity: '2 Days', category: 'daily', hot: false, apiCost: 200, agentPrice: 210, retailPrice: 220, originalPrice: 260 },
+          { id: 'glo_pg_227', plan_id: '227', name: '525MB Campus Booster (500MB + 25MB Night)', validity: '2 Days', category: 'daily', hot: false, apiCost: 200, agentPrice: 210, retailPrice: 220, originalPrice: 260 },
+          { id: 'glo_pg_218', plan_id: '218', name: '1.1GB Social Bundle Nights', validity: '10 Days', category: 'weekly', hot: false, apiCost: 300, agentPrice: 315, retailPrice: 325, originalPrice: 390 },
+          { id: 'glo_pg_253', plan_id: '253', name: '1GB (my G Social Bundle)', validity: '3 Days', category: 'daily', hot: false, apiCost: 300, agentPrice: 315, retailPrice: 325, originalPrice: 390 },
+          { id: 'glo_pg_266', plan_id: '266', name: '1.55GB (550MB + 1GB Night)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'glo_pg_217', plan_id: '217', name: '1.8GB Social Bundle Nights', validity: '15 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'glo_pg_361', plan_id: '361', name: 'Collabo Package (450MB Data + 10 Minutes Voice)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'glo_pg_251', plan_id: '251', name: '1.5GB (my G Social Bundle)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'glo_pg_244', plan_id: '244', name: '2GB Special', validity: '1 Day', category: 'daily', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'glo_pg_243', plan_id: '243', name: '2.5GB', validity: '2 Days', category: 'daily', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'glo_pg_226', plan_id: '226', name: '2.1GB Campus Booster (1.1GB + 1GB Night)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'glo_pg_238', plan_id: '238', name: '3.55GB Special Plan', validity: '2 Days', category: 'daily', hot: false, apiCost: 600, agentPrice: 625, retailPrice: 650, originalPrice: 770 },
+          { id: 'glo_pg_245', plan_id: '245', name: '1.1GB', validity: '14 Days', category: 'weekly', hot: false, apiCost: 750, agentPrice: 780, retailPrice: 810, originalPrice: 960 },
+          { id: 'glo_pg_249', plan_id: '249', name: '3.5GB (my G Social Bundle)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'glo_pg_265', plan_id: '265', name: '2.6GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'glo_pg_225', plan_id: '225', name: '4.2GB Campus Booster (2.2GB + 2GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'glo_pg_246', plan_id: '246', name: '3.7GB (1.7GB + 2GB Night)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'glo_pg_237', plan_id: '237', name: '5.1GB Special Plan', validity: '2 Days', category: 'daily', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'glo_pg_360', plan_id: '360', name: 'Collabo Package (1.25GB Data + 20 Minutes Voice)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'glo_pg_248', plan_id: '248', name: '5.2GB (2.2GB + 3GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'glo_pg_250', plan_id: '250', name: '6GB Special (4GB + 2GB Night)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'glo_pg_359', plan_id: '359', name: 'Collabo Package (1.85GB Data + 30 Minutes Voice)', validity: '14 Days', category: 'weekly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'glo_pg_358', plan_id: '358', name: 'Collabo Package (3GB Data + 40 Minutes Voice)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2000, agentPrice: 2080, retailPrice: 2160, originalPrice: 2550 },
+          { id: 'glo_pg_247', plan_id: '247', name: '9GB (6.5GB + 2.5GB Night)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 2000, agentPrice: 2080, retailPrice: 2160, originalPrice: 2550 },
+          { id: 'glo_pg_264', plan_id: '264', name: '6.25GB (3.25GB + 3GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2000, agentPrice: 2080, retailPrice: 2160, originalPrice: 2550 },
+          { id: 'glo_pg_232', plan_id: '232', name: 'Always-on N2000', validity: '15 Days', category: 'weekly', hot: false, apiCost: 2000, agentPrice: 2080, retailPrice: 2160, originalPrice: 2550 },
+          { id: 'glo_pg_357', plan_id: '357', name: 'Collabo Package (4GB Data + 50 Minutes Voice)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2500, agentPrice: 2600, retailPrice: 2700, originalPrice: 3190 },
+          { id: 'glo_pg_263', plan_id: '263', name: '7.25GB (4.25GB + 3GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2500, agentPrice: 2600, retailPrice: 2700, originalPrice: 3190 },
+          { id: 'glo_pg_356', plan_id: '356', name: 'Collabo Package (7.5GB Data + 60 Minutes Voice)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 3000, agentPrice: 3120, retailPrice: 3240, originalPrice: 3830 },
+          { id: 'glo_pg_262', plan_id: '262', name: '10.5GB (8.5GB +2GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 3000, agentPrice: 3120, retailPrice: 3240, originalPrice: 3830 },
+          { id: 'glo_pg_231', plan_id: '231', name: 'Always-on N3500', validity: '30 Days', category: 'monthly', hot: false, apiCost: 3500, agentPrice: 3640, retailPrice: 3785, originalPrice: 4470 },
+          { id: 'glo_pg_261', plan_id: '261', name: '12.5GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 4000, agentPrice: 4160, retailPrice: 4320, originalPrice: 5100 },
+          { id: 'glo_pg_355', plan_id: '355', name: 'Collabo Package (12.5GB Data + 100 Minutes Voice)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 5000, agentPrice: 5200, retailPrice: 5400, originalPrice: 6380 },
+          { id: 'glo_pg_223', plan_id: '223', name: '32GB For 30 Days Campus Booster (29GB + 3GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 5000, agentPrice: 5200, retailPrice: 5400, originalPrice: 6380 },
+          { id: 'glo_pg_260', plan_id: '260', name: '17GB (14.5GB + 2.5GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 5000, agentPrice: 5200, retailPrice: 5400, originalPrice: 6380 },
+          { id: 'glo_pg_230', plan_id: '230', name: 'Always-on N5000', validity: '30 Days', category: 'monthly', hot: false, apiCost: 5000, agentPrice: 5200, retailPrice: 5400, originalPrice: 6380 },
+          { id: 'glo_pg_241', plan_id: '241', name: '20.5GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 6000, agentPrice: 6240, retailPrice: 6480, originalPrice: 7650 },
+          { id: 'glo_pg_229', plan_id: '229', name: 'Alwavs-on N7000', validity: '30 Days', category: 'monthly', hot: false, apiCost: 7000, agentPrice: 7280, retailPrice: 7565, originalPrice: 8930 },
+          { id: 'glo_pg_259', plan_id: '259', name: '28GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 8000, agentPrice: 8320, retailPrice: 8640, originalPrice: 10200 },
+          { id: 'glo_pg_258', plan_id: '258', name: '42GB (38GB + 4GB Night)', validity: '30 Days', category: 'monthly', hot: false, apiCost: 10000, agentPrice: 10400, retailPrice: 10800, originalPrice: 12750 },
+          { id: 'glo_pg_257', plan_id: '257', name: '64GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 15000, agentPrice: 15600, retailPrice: 16205, originalPrice: 19130 },
+          { id: 'glo_pg_254', plan_id: '254', name: '107GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 20000, agentPrice: 20800, retailPrice: 21600, originalPrice: 25490 },
+          { id: 'glo_pg_235', plan_id: '235', name: '135GB Mega Plan', validity: '30 Days', category: 'monthly', hot: false, apiCost: 25000, agentPrice: 26000, retailPrice: 27000, originalPrice: 31860 },
+          { id: 'glo_pg_242', plan_id: '242', name: '165GB Mega', validity: '30 Days', category: 'monthly', hot: false, apiCost: 30000, agentPrice: 31200, retailPrice: 32405, originalPrice: 38240 },
+          { id: 'glo_pg_234', plan_id: '234', name: '220GB Mega Plan', validity: '30 Days', category: 'monthly', hot: false, apiCost: 40000, agentPrice: 41600, retailPrice: 43200, originalPrice: 50980 },
+          { id: 'glo_pg_240', plan_id: '240', name: '310GB Mega Plan', validity: '60 Days', category: 'monthly', hot: false, apiCost: 50000, agentPrice: 52000, retailPrice: 54000, originalPrice: 63720 },
+          { id: 'glo_pg_239', plan_id: '239', name: '355GB Mega Plan', validity: '60 Days', category: 'monthly', hot: false, apiCost: 60000, agentPrice: 62400, retailPrice: 64805, originalPrice: 76470 },
+          { id: 'glo_pg_233', plan_id: '233', name: '475GB Mega Plan', validity: '90 Days', category: 'monthly', hot: false, apiCost: 75000, agentPrice: 78000, retailPrice: 81000, originalPrice: 95580 },
+          { id: 'glo_pg_236', plan_id: '236', name: '1000GB Mega Plan', validity: '365 Days', category: 'yearly', hot: false, apiCost: 150000, agentPrice: 156000, retailPrice: 162000, originalPrice: 191160 }
         ],
         mobile9: [
           { id: '9mob_1gb', plan_id: '129', name: '1.0GB SME', validity: '30 Days', apiCost: 515, agentPrice: 535, retailPrice: 560 },
@@ -12826,9 +12894,77 @@
       airtel_1gb:  { plan_id: '90', apiCost: 830 },
       airtel_2gb:  { plan_id: '92', apiCost: 1500 },
       airtel_5gb:  { plan_id: '96', apiCost: 2500 },
-      glo_1gb: { plan_id: '63', apiCost: 420 },
-      glo_2gb: { plan_id: '64', apiCost: 840 },
-      glo_5gb: { plan_id: '70', apiCost: 2100 },
+      'glo_pg_59': { plan_id: '59', apiCost: 92 },
+      'glo_pg_60': { plan_id: '60', apiCost: 215 },
+      'glo_pg_61': { plan_id: '61', apiCost: 358 },
+      'glo_pg_62': { plan_id: '62', apiCost: 383 },
+      'glo_1gb': { plan_id: '63', apiCost: 420 },
+      'glo_2gb': { plan_id: '64', apiCost: 840 },
+      'glo_pg_65': { plan_id: '65', apiCost: 1125 },
+      'glo_pg_66': { plan_id: '66', apiCost: 1185 },
+      'glo_pg_67': { plan_id: '67', apiCost: 1260 },
+      'glo_pg_68': { plan_id: '68', apiCost: 1875 },
+      'glo_pg_69': { plan_id: '69', apiCost: 1976 },
+      'glo_5gb': { plan_id: '70', apiCost: 2100 },
+      'glo_pg_71': { plan_id: '71', apiCost: 4200 },
+      'glo_pg_220': { plan_id: '220', apiCost: 50 },
+      'glo_pg_255': { plan_id: '255', apiCost: 50 },
+      'glo_pg_222': { plan_id: '222', apiCost: 60 },
+      'glo_pg_219': { plan_id: '219', apiCost: 100 },
+      'glo_pg_268': { plan_id: '268', apiCost: 100 },
+      'glo_pg_228': { plan_id: '228', apiCost: 100 },
+      'glo_pg_256': { plan_id: '256', apiCost: 100 },
+      'glo_pg_221': { plan_id: '221', apiCost: 120 },
+      'glo_pg_252': { plan_id: '252', apiCost: 200 },
+      'glo_pg_267': { plan_id: '267', apiCost: 200 },
+      'glo_pg_227': { plan_id: '227', apiCost: 200 },
+      'glo_pg_218': { plan_id: '218', apiCost: 300 },
+      'glo_pg_253': { plan_id: '253', apiCost: 300 },
+      'glo_pg_266': { plan_id: '266', apiCost: 500 },
+      'glo_pg_217': { plan_id: '217', apiCost: 500 },
+      'glo_pg_361': { plan_id: '361', apiCost: 500 },
+      'glo_pg_251': { plan_id: '251', apiCost: 500 },
+      'glo_pg_244': { plan_id: '244', apiCost: 500 },
+      'glo_pg_243': { plan_id: '243', apiCost: 500 },
+      'glo_pg_226': { plan_id: '226', apiCost: 500 },
+      'glo_pg_238': { plan_id: '238', apiCost: 600 },
+      'glo_pg_245': { plan_id: '245', apiCost: 750 },
+      'glo_pg_249': { plan_id: '249', apiCost: 1000 },
+      'glo_pg_265': { plan_id: '265', apiCost: 1000 },
+      'glo_pg_225': { plan_id: '225', apiCost: 1000 },
+      'glo_pg_246': { plan_id: '246', apiCost: 1000 },
+      'glo_pg_237': { plan_id: '237', apiCost: 1000 },
+      'glo_pg_360': { plan_id: '360', apiCost: 1000 },
+      'glo_pg_248': { plan_id: '248', apiCost: 1500 },
+      'glo_pg_250': { plan_id: '250', apiCost: 1500 },
+      'glo_pg_359': { plan_id: '359', apiCost: 1500 },
+      'glo_pg_358': { plan_id: '358', apiCost: 2000 },
+      'glo_pg_247': { plan_id: '247', apiCost: 2000 },
+      'glo_pg_264': { plan_id: '264', apiCost: 2000 },
+      'glo_pg_232': { plan_id: '232', apiCost: 2000 },
+      'glo_pg_357': { plan_id: '357', apiCost: 2500 },
+      'glo_pg_263': { plan_id: '263', apiCost: 2500 },
+      'glo_pg_356': { plan_id: '356', apiCost: 3000 },
+      'glo_pg_262': { plan_id: '262', apiCost: 3000 },
+      'glo_pg_231': { plan_id: '231', apiCost: 3500 },
+      'glo_pg_261': { plan_id: '261', apiCost: 4000 },
+      'glo_pg_355': { plan_id: '355', apiCost: 5000 },
+      'glo_pg_223': { plan_id: '223', apiCost: 5000 },
+      'glo_pg_260': { plan_id: '260', apiCost: 5000 },
+      'glo_pg_230': { plan_id: '230', apiCost: 5000 },
+      'glo_pg_241': { plan_id: '241', apiCost: 6000 },
+      'glo_pg_229': { plan_id: '229', apiCost: 7000 },
+      'glo_pg_259': { plan_id: '259', apiCost: 8000 },
+      'glo_pg_258': { plan_id: '258', apiCost: 10000 },
+      'glo_pg_257': { plan_id: '257', apiCost: 15000 },
+      'glo_pg_254': { plan_id: '254', apiCost: 20000 },
+      'glo_pg_235': { plan_id: '235', apiCost: 25000 },
+      'glo_pg_242': { plan_id: '242', apiCost: 30000 },
+      'glo_pg_234': { plan_id: '234', apiCost: 40000 },
+      'glo_pg_240': { plan_id: '240', apiCost: 50000 },
+      'glo_pg_239': { plan_id: '239', apiCost: 60000 },
+      'glo_pg_233': { plan_id: '233', apiCost: 75000 },
+      'glo_pg_236': { plan_id: '236', apiCost: 150000 },
       '9mob_1gb': { plan_id: '129', apiCost: 515 },
       '9mob_2gb': { plan_id: '131', apiCost: 1030 }
     };
@@ -12851,14 +12987,16 @@
     function enforceProfitableDataPricing(cfg) {
       if (!cfg) return cfg;
       if (cfg.dataPricing) {
-        if (Array.isArray(DEFAULT_MASTER_CONFIG.dataPricing && DEFAULT_MASTER_CONFIG.dataPricing.mtn)) {
-          const existingMtn = Array.isArray(cfg.dataPricing.mtn) ? cfg.dataPricing.mtn : [];
-          const byId = new Map(existingMtn.map(p => [p.id, p]));
-          cfg.dataPricing.mtn = DEFAULT_MASTER_CONFIG.dataPricing.mtn.map(defP => {
-            const saved = byId.get(defP.id);
-            return saved ? Object.assign({}, defP, saved, { plan_id: defP.plan_id, apiCost: defP.apiCost, category: defP.category, hot: defP.hot, validity: defP.validity }) : Object.assign({}, defP);
-          });
-        }
+        ['mtn', 'glo'].forEach(netKey => {
+          if (Array.isArray(DEFAULT_MASTER_CONFIG.dataPricing && DEFAULT_MASTER_CONFIG.dataPricing[netKey])) {
+            const existing = Array.isArray(cfg.dataPricing[netKey]) ? cfg.dataPricing[netKey] : [];
+            const byId = new Map(existing.map(p => [p.id, p]));
+            cfg.dataPricing[netKey] = DEFAULT_MASTER_CONFIG.dataPricing[netKey].map(defP => {
+              const saved = byId.get(defP.id);
+              return saved ? Object.assign({}, defP, saved, { plan_id: defP.plan_id, apiCost: defP.apiCost, category: defP.category, hot: defP.hot, validity: defP.validity }) : Object.assign({}, defP);
+            });
+          }
+        });
         Object.keys(cfg.dataPricing).forEach(net => {
           const list = cfg.dataPricing[net];
           if (!Array.isArray(list)) return;
