@@ -12690,11 +12690,57 @@
     let currentAdminPricingNetwork = 'mtn';
     let currentAdjustingAgentId = null;
 
+    const REAL_PAIRGATE_DATA_COSTS = {
+      mtn_500m: { plan_id: '14', apiCost: 260 },
+      mtn_1gb:  { plan_id: '15', apiCost: 415 },
+      mtn_2gb:  { plan_id: '16', apiCost: 830 },
+      mtn_3gb:  { plan_id: '17', apiCost: 1245 },
+      mtn_5gb:  { plan_id: '18', apiCost: 2075 },
+      mtn_10gb: { plan_id: '291', apiCost: 4500 },
+      airtel_500m: { plan_id: '89', apiCost: 500 },
+      airtel_1gb:  { plan_id: '90', apiCost: 830 },
+      airtel_2gb:  { plan_id: '92', apiCost: 1500 },
+      airtel_5gb:  { plan_id: '96', apiCost: 2500 },
+      glo_1gb: { plan_id: '63', apiCost: 420 },
+      glo_2gb: { plan_id: '64', apiCost: 840 },
+      glo_5gb: { plan_id: '70', apiCost: 2100 },
+      '9mob_1gb': { plan_id: '129', apiCost: 515 },
+      '9mob_2gb': { plan_id: '131', apiCost: 1030 }
+    };
+
+    function enforceProfitableDataPricing(cfg) {
+      if (!cfg || !cfg.dataPricing) return cfg;
+      Object.keys(cfg.dataPricing).forEach(net => {
+        const list = cfg.dataPricing[net];
+        if (!Array.isArray(list)) return;
+        list.forEach(p => {
+          const liveSpec = REAL_PAIRGATE_DATA_COSTS[p.id];
+          if (liveSpec) {
+            p.apiCost = liveSpec.apiCost;
+            p.plan_id = liveSpec.plan_id;
+          }
+          const cost = Number(p.apiCost || 0);
+          if (cost > 0) {
+            if (!p.agentPrice || Number(p.agentPrice) <= cost) {
+              p.agentPrice = Math.ceil((cost * 1.04) / 5) * 5;
+            }
+            if (!p.retailPrice || Number(p.retailPrice) <= cost) {
+              p.retailPrice = Math.ceil((cost * 1.08) / 5) * 5;
+            }
+            if (!p.originalPrice || Number(p.originalPrice) <= Number(p.retailPrice)) {
+              p.originalPrice = Math.ceil((Number(p.retailPrice) * 1.18) / 10) * 10;
+            }
+          }
+        });
+      });
+      return cfg;
+    }
+
     // Real Supabase Cache for Master Admin HQ
-    let initialMasterConfig = JSON.parse(JSON.stringify(DEFAULT_MASTER_CONFIG));
+    let initialMasterConfig = enforceProfitableDataPricing(JSON.parse(JSON.stringify(DEFAULT_MASTER_CONFIG)));
     try {
       const storedCfg = localStorage.getItem('payzani_master_admin_config');
-      if (storedCfg) initialMasterConfig = Object.assign({}, DEFAULT_MASTER_CONFIG, JSON.parse(storedCfg));
+      if (storedCfg) initialMasterConfig = enforceProfitableDataPricing(Object.assign({}, DEFAULT_MASTER_CONFIG, JSON.parse(storedCfg)));
     } catch(e) {}
 
     let MASTER_ADMIN_CACHE = {
@@ -12712,7 +12758,7 @@
           if (stored) MASTER_ADMIN_CACHE.config = Object.assign({}, DEFAULT_MASTER_CONFIG, JSON.parse(stored));
         } catch(e) {}
       }
-      return MASTER_ADMIN_CACHE.config || DEFAULT_MASTER_CONFIG;
+      return enforceProfitableDataPricing(MASTER_ADMIN_CACHE.config || DEFAULT_MASTER_CONFIG);
     }
 
     async function syncRealPlatformSettings() {
@@ -12722,7 +12768,7 @@
         if (settings && Array.isArray(settings)) {
           const cfgRow = settings.find(s => s.key === 'master_admin_config');
           if (cfgRow && cfgRow.value) {
-            MASTER_ADMIN_CACHE.config = Object.assign({}, DEFAULT_MASTER_CONFIG, cfgRow.value);
+            MASTER_ADMIN_CACHE.config = enforceProfitableDataPricing(Object.assign({}, DEFAULT_MASTER_CONFIG, cfgRow.value));
             applyMasterConfigToDOM(MASTER_ADMIN_CACHE.config);
           }
           const vtRow = settings.find(s => s.key === 'vtpass_gateway');
@@ -13018,7 +13064,8 @@
         });
       }
 
-      await saveMasterAdminConfig(cfg);
+      await saveMasterAdminConfig(enforceProfitableDataPricing(cfg));
+      if (typeof renderDeskDataPlans === 'function') renderDeskDataPlans();
 
       // Immediately sync customer screens
       if (typeof renderCustomerDataPlans === 'function') {
@@ -13035,7 +13082,7 @@
         if (settings && Array.isArray(settings)) {
           const cfgRow = settings.find(s => s.key === 'master_admin_config');
           if (cfgRow && cfgRow.value) {
-            MASTER_ADMIN_CACHE.config = Object.assign({}, DEFAULT_MASTER_CONFIG, cfgRow.value);
+            MASTER_ADMIN_CACHE.config = enforceProfitableDataPricing(Object.assign({}, DEFAULT_MASTER_CONFIG, cfgRow.value));
           }
           const vtRow = settings.find(s => s.key === 'vtpass_gateway');
           if (vtRow) MASTER_ADMIN_CACHE.vtpass = vtRow.value;
@@ -13338,7 +13385,8 @@
         if (svcEl && svcEl.value) p.serviceId = svcEl.value.trim();
       });
 
-      await saveMasterAdminConfig(cfg);
+      await saveMasterAdminConfig(enforceProfitableDataPricing(cfg));
+      if (typeof renderDeskDataPlans === 'function') renderDeskDataPlans();
 
       if (typeof renderCustomerBoosterPlans === 'function') {
         renderCustomerBoosterPlans();
@@ -13379,7 +13427,8 @@
         try { localStorage.setItem('payzani_admin_support_phone', cfg.adminSupportPhone); } catch(e) {}
       }
 
-      await saveMasterAdminConfig(cfg);
+      await saveMasterAdminConfig(enforceProfitableDataPricing(cfg));
+      if (typeof renderDeskDataPlans === 'function') renderDeskDataPlans();
       showCustomAlert('Agent Activation Fee updated to ₦' + feeVal.toLocaleString() + ' & saved live!');
     }
 
@@ -13405,7 +13454,8 @@
         try { localStorage.setItem('payzani_admin_support_phone', cfg.adminSupportPhone); } catch(e) {}
       }
 
-      await saveMasterAdminConfig(cfg);
+      await saveMasterAdminConfig(enforceProfitableDataPricing(cfg));
+      if (typeof renderDeskDataPlans === 'function') renderDeskDataPlans();
       showCustomAlert('Agent Activation Fee updated to ₦' + feeVal.toLocaleString() + ' & saved live!');
     }
 
@@ -13506,6 +13556,8 @@
         if (agtEl && agtEl.value) p.agentPrice = Number(agtEl.value);
         if (retEl && retEl.value) p.retailPrice = Number(retEl.value);
       });
+      enforceProfitableDataPricing(cfg);
+      renderAdminPricingPlans();
 
       const agtAirtime = document.getElementById('adminAirtimeAgentDiscount');
       const retAirtime = document.getElementById('adminAirtimeRetailDiscount');
@@ -13536,7 +13588,8 @@
         cashback: pCash && pCash.value !== '' ? Number(pCash.value) : 0.5
       };
 
-      await saveMasterAdminConfig(cfg);
+      await saveMasterAdminConfig(enforceProfitableDataPricing(cfg));
+      if (typeof renderDeskDataPlans === 'function') renderDeskDataPlans();
 
       // Sync customer data plans across the application
       if (typeof renderCustomerDataPlans === 'function') {
