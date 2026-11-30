@@ -4953,10 +4953,10 @@
         <div class="opay-sheet-title">Data Plans</div>
         <div class="opay-subtabs-row">
           <button class="opay-subtab-btn active" onclick="opaySwitchDataTab(this, 'hot')">HOT</button>
-          <button class="opay-subtab-btn" onclick="opaySwitchDataTab(this, 'night')">Extra Night</button>
           <button class="opay-subtab-btn" onclick="opaySwitchDataTab(this, 'daily')">Daily</button>
           <button class="opay-subtab-btn" onclick="opaySwitchDataTab(this, 'weekly')">Weekly</button>
           <button class="opay-subtab-btn" onclick="opaySwitchDataTab(this, 'monthly')">Monthly</button>
+          <button class="opay-subtab-btn" onclick="opaySwitchDataTab(this, 'yearly')">Yearly</button>
         </div>
 
         <div class="opay-amounts-grid" id="opayDataAmountsGrid">
@@ -10029,7 +10029,17 @@
       else if (cName.includes('9mobile') || cName.includes('mobile')) netKey = 'mobile9';
 
       const cfg = getMasterAdminConfig();
-      const plans = (cfg.dataPricing && cfg.dataPricing[netKey]) || [];
+      const allPlans = (cfg.dataPricing && cfg.dataPricing[netKey]) || [];
+      const activeCat = window.currentCustomerDataCategory || 'hot';
+      let plans = allPlans;
+      if (netKey === 'mtn') {
+        if (activeCat === 'hot') {
+          plans = allPlans.filter(p => p.hot);
+        } else {
+          plans = allPlans.filter(p => p.category === activeCat);
+        }
+        if (!plans.length) plans = allPlans;
+      }
 
       if (!plans.length) return;
 
@@ -10046,7 +10056,8 @@
               <span class="opay-pill-val" style="font-weight: 800; font-size: 13.5px;">${escapeHtml(p.name)}</span>
               <span style="font-size: 8.5px; font-weight: 800; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.35); color: #34D399; padding: 1px 5px; border-radius: 4px;">SAVE ₦${saveAmt.toLocaleString()}</span>
             </div>
-            <div style="font-size: 11px; margin-top: 3px; display: flex; align-items: baseline; gap: 5px;">
+            <div style="font-size: 10px; color: #9CA3AF; margin-top: 2px;">${escapeHtml(p.validity || '30 Days')}</div>
+            <div style="font-size: 11px; margin-top: 2px; display: flex; align-items: baseline; gap: 5px;">
               <span style="text-decoration: line-through; color: #9CA3AF; font-weight: 600;">₦${origPrice.toLocaleString()}</span>
               <strong style="color: #FFFFFF; font-weight: 900; font-size: 13px;">₦${retPrice.toLocaleString()}</strong>
             </div>
@@ -10309,10 +10320,14 @@
     }
 
 
+    window.currentCustomerDataCategory = 'hot';
     function opaySwitchDataTab(btn, tabKey) {
       btn.parentElement.querySelectorAll('.opay-subtab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      showCustomAlert(`Filtered to ${btn.innerText} plans`);
+      window.currentCustomerDataCategory = tabKey || 'hot';
+      if (typeof renderCustomerDataPlans === 'function') {
+        renderCustomerDataPlans();
+      }
     }
 
     let isPayzaniAgentRegistered = false;
@@ -12640,12 +12655,67 @@
       currentAdminPricingNetwork: 'mtn',
       dataPricing: {
         mtn: [
-          { id: 'mtn_500m', plan_id: '14', name: '500MB SME', validity: '30 Days', apiCost: 260, agentPrice: 270, retailPrice: 290 },
-          { id: 'mtn_1gb',  plan_id: '15', name: '1.0GB SME', validity: '30 Days', apiCost: 415, agentPrice: 430, retailPrice: 450 },
-          { id: 'mtn_2gb',  plan_id: '16', name: '2.0GB SME', validity: '30 Days', apiCost: 830, agentPrice: 860, retailPrice: 900 },
-          { id: 'mtn_3gb',  plan_id: '17', name: '3.0GB SME', validity: '30 Days', apiCost: 1245, agentPrice: 1290, retailPrice: 1350 },
-          { id: 'mtn_5gb',  plan_id: '18', name: '5.0GB SME', validity: '30 Days', apiCost: 2075, agentPrice: 2150, retailPrice: 2250 },
-          { id: 'mtn_10gb', plan_id: '291', name: '10.0GB SME', validity: '30 Days', apiCost: 4500, agentPrice: 4650, retailPrice: 4800 }
+          { id: 'mtn_500m', plan_id: '14', name: '500MB (CG)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 260, agentPrice: 275, retailPrice: 285, originalPrice: 340 },
+          { id: 'mtn_1gb', plan_id: '15', name: '1GB (CG)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 415, agentPrice: 435, retailPrice: 450, originalPrice: 540 },
+          { id: 'mtn_2gb', plan_id: '16', name: '2GB (CG)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 830, agentPrice: 865, retailPrice: 900, originalPrice: 1070 },
+          { id: 'mtn_3gb', plan_id: '17', name: '3GB (CG)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 1245, agentPrice: 1295, retailPrice: 1345, originalPrice: 1590 },
+          { id: 'mtn_5gb', plan_id: '18', name: '5GB (CG)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 2075, agentPrice: 2160, retailPrice: 2245, originalPrice: 2650 },
+          { id: 'mtn_pg_364', plan_id: '364', name: '75MB (GIFTING)', validity: '1 Day', category: 'daily', hot: false, apiCost: 80, agentPrice: 85, retailPrice: 90, originalPrice: 110 },
+          { id: 'mtn_pg_365', plan_id: '365', name: '110MB (GIFTING)', validity: '1 Day', category: 'daily', hot: false, apiCost: 100, agentPrice: 105, retailPrice: 110, originalPrice: 130 },
+          { id: 'mtn_pg_332', plan_id: '332', name: '230MB', validity: '1 Day', category: 'daily', hot: false, apiCost: 200, agentPrice: 210, retailPrice: 220, originalPrice: 260 },
+          { id: 'mtn_pg_366', plan_id: '366', name: '500MB', validity: '1 Day', category: 'daily', hot: false, apiCost: 350, agentPrice: 365, retailPrice: 380, originalPrice: 450 },
+          { id: 'mtn_pg_300', plan_id: '300', name: '1GB Daily Data + 1.5 Mins', validity: '1 Day', category: 'daily', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'mtn_pg_316', plan_id: '316', name: '500MB', validity: '7 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'mtn_pg_333', plan_id: '333', name: '600MB + 2 Mins', validity: '7 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'mtn_pg_28', plan_id: '28', name: '1GB + 1GB Youtube', validity: '1 Day', category: 'daily', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: 'mtn_pg_30', plan_id: '30', name: '1.5GB', validity: '2 Days', category: 'daily', hot: false, apiCost: 600, agentPrice: 625, retailPrice: 650, originalPrice: 770 },
+          { id: 'mtn_pg_297', plan_id: '297', name: '2GB', validity: '2 Days', category: 'daily', hot: false, apiCost: 750, agentPrice: 780, retailPrice: 810, originalPrice: 960 },
+          { id: 'mtn_pg_34', plan_id: '34', name: '2.5GB (GIFTING)', validity: '1 Day', category: 'daily', hot: false, apiCost: 750, agentPrice: 780, retailPrice: 810, originalPrice: 960 },
+          { id: 'mtn_pg_29', plan_id: '29', name: '1GB + 1GB Youtube Night', validity: '7 Days', category: 'weekly', hot: false, apiCost: 800, agentPrice: 835, retailPrice: 865, originalPrice: 1030 },
+          { id: 'mtn_pg_35', plan_id: '35', name: '2.5GB', validity: '2 Days', category: 'daily', hot: false, apiCost: 900, agentPrice: 940, retailPrice: 975, originalPrice: 1160 },
+          { id: 'mtn_pg_367', plan_id: '367', name: '3.2GB (GIFTING)', validity: '2 Days', category: 'daily', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'mtn_pg_37', plan_id: '37', name: '3.5GB (GIFTING)', validity: '1 Day', category: 'daily', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'mtn_pg_315', plan_id: '315', name: '1GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'mtn_pg_31', plan_id: '31', name: '1.5GB (GIFTING)', validity: '7 Days', category: 'weekly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: 'mtn_pg_40', plan_id: '40', name: '5GB (GIFTING)', validity: '2 Days', category: 'daily', hot: false, apiCost: 1200, agentPrice: 1250, retailPrice: 1300, originalPrice: 1540 },
+          { id: 'mtn_pg_42', plan_id: '42', name: '5.5GB', validity: '2 Days', category: 'daily', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'mtn_pg_318', plan_id: '318', name: '3.5GB', validity: '7 Days', category: 'weekly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'mtn_pg_33', plan_id: '33', name: '2GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'mtn_pg_296', plan_id: '296', name: '2GB + 2 Mins', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'mtn_pg_293', plan_id: '293', name: '1.8GB Xtra Bundle', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: 'mtn_pg_368', plan_id: '368', name: '7GB', validity: '2 Days', category: 'daily', hot: false, apiCost: 1800, agentPrice: 1875, retailPrice: 1945, originalPrice: 2300 },
+          { id: 'mtn_pg_329', plan_id: '329', name: '3GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2000, agentPrice: 2080, retailPrice: 2160, originalPrice: 2550 },
+          { id: 'mtn_pg_331', plan_id: '331', name: '2.7GB + 2 Mins', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2000, agentPrice: 2080, retailPrice: 2160, originalPrice: 2550 },
+          { id: 'mtn_pg_292', plan_id: '292', name: '3.5GB + 5 Mins', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2500, agentPrice: 2600, retailPrice: 2700, originalPrice: 3190 },
+          { id: 'mtn_pg_320', plan_id: '320', name: '6GB', validity: '7 Days', category: 'weekly', hot: false, apiCost: 2500, agentPrice: 2600, retailPrice: 2700, originalPrice: 3190 },
+          { id: 'mtn_pg_319', plan_id: '319', name: '5GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2500, agentPrice: 2600, retailPrice: 2700, originalPrice: 3190 },
+          { id: 'mtn_pg_294', plan_id: '294', name: '2.7GB Xtra Bundle', validity: '30 Days', category: 'monthly', hot: false, apiCost: 3000, agentPrice: 3120, retailPrice: 3240, originalPrice: 3830 },
+          { id: 'mtn_pg_330', plan_id: '330', name: '6.75GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 3000, agentPrice: 3120, retailPrice: 3240, originalPrice: 3830 },
+          { id: 'mtn_pg_290', plan_id: '290', name: '11GB', validity: '7 Days', category: 'weekly', hot: false, apiCost: 3500, agentPrice: 3640, retailPrice: 3785, originalPrice: 4470 },
+          { id: 'mtn_pg_286', plan_id: '286', name: '7GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 3500, agentPrice: 3640, retailPrice: 3785, originalPrice: 4470 },
+          { id: 'mtn_pg_327', plan_id: '327', name: '15GB', validity: '7 Days', category: 'weekly', hot: false, apiCost: 4000, agentPrice: 4160, retailPrice: 4320, originalPrice: 5100 },
+          { id: 'mtn_10gb', plan_id: '291', name: '10GB + 10mins', validity: '30 Days', category: 'monthly', hot: false, apiCost: 4500, agentPrice: 4680, retailPrice: 4860, originalPrice: 5740 },
+          { id: 'mtn_pg_326', plan_id: '326', name: '12.5GB', validity: '14 Days', category: 'weekly', hot: false, apiCost: 4500, agentPrice: 4680, retailPrice: 4860, originalPrice: 5740 },
+          { id: 'mtn_pg_273', plan_id: '273', name: '20GB', validity: '7 Days', category: 'weekly', hot: false, apiCost: 5000, agentPrice: 5200, retailPrice: 5400, originalPrice: 6380 },
+          { id: 'mtn_pg_321', plan_id: '321', name: '14.5GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 5000, agentPrice: 5200, retailPrice: 5400, originalPrice: 6380 },
+          { id: 'mtn_pg_325', plan_id: '325', name: '18GB', validity: '14 Days', category: 'weekly', hot: false, apiCost: 6000, agentPrice: 6240, retailPrice: 6480, originalPrice: 7650 },
+          { id: 'mtn_pg_289', plan_id: '289', name: '16.5GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 6500, agentPrice: 6760, retailPrice: 7025, originalPrice: 8290 },
+          { id: 'mtn_pg_287', plan_id: '287', name: '20GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 7500, agentPrice: 7800, retailPrice: 8105, originalPrice: 9570 },
+          { id: 'mtn_pg_328', plan_id: '328', name: '28GB', validity: '14 Days', category: 'weekly', hot: false, apiCost: 8000, agentPrice: 8320, retailPrice: 8640, originalPrice: 10200 },
+          { id: 'mtn_pg_334', plan_id: '334', name: '30GB Hynetflex Router Only Data Plan', validity: '30 Days', category: 'monthly', hot: false, apiCost: 9000, agentPrice: 9360, retailPrice: 9720, originalPrice: 11470 },
+          { id: 'mtn_pg_269', plan_id: '269', name: '34GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 10000, agentPrice: 10400, retailPrice: 10800, originalPrice: 12750 },
+          { id: 'mtn_pg_324', plan_id: '324', name: '40GB', validity: '14 Days', category: 'weekly', hot: false, apiCost: 10000, agentPrice: 10400, retailPrice: 10800, originalPrice: 12750 },
+          { id: 'mtn_pg_279', plan_id: '279', name: '36GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 11000, agentPrice: 11440, retailPrice: 11880, originalPrice: 14020 },
+          { id: 'mtn_pg_276', plan_id: '276', name: '60GB Hynetflex Router Only', validity: '30 Days', category: 'monthly', hot: false, apiCost: 14500, agentPrice: 15080, retailPrice: 15665, originalPrice: 18490 },
+          { id: 'mtn_pg_288', plan_id: '288', name: '65GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 16000, agentPrice: 16640, retailPrice: 17280, originalPrice: 20400 },
+          { id: 'mtn_pg_278', plan_id: '278', name: '75GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 18000, agentPrice: 18720, retailPrice: 19440, originalPrice: 22940 },
+          { id: 'mtn_pg_284', plan_id: '284', name: '120GB + 5GB Youtube/ms Teams / Zoom', validity: '30 Days', category: 'monthly', hot: false, apiCost: 24000, agentPrice: 24960, retailPrice: 25920, originalPrice: 30590 },
+          { id: 'mtn_pg_322', plan_id: '322', name: '150GB + 2GB Daily 5g Router', validity: '30 Days', category: 'monthly', hot: false, apiCost: 30000, agentPrice: 31200, retailPrice: 32405, originalPrice: 38240 },
+          { id: 'mtn_pg_280', plan_id: '280', name: '165GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 35000, agentPrice: 36400, retailPrice: 37800, originalPrice: 44610 },
+          { id: 'mtn_pg_277', plan_id: '277', name: '150GB', validity: '60 Days', category: 'monthly', hot: false, apiCost: 40000, agentPrice: 41600, retailPrice: 43200, originalPrice: 50980 },
+          { id: 'mtn_pg_275', plan_id: '275', name: '450GB', validity: '90 Days', category: 'monthly', hot: false, apiCost: 75000, agentPrice: 78000, retailPrice: 81000, originalPrice: 95580 },
+          { id: 'mtn_pg_282', plan_id: '282', name: '480GB', validity: '90 Days', category: 'monthly', hot: false, apiCost: 90000, agentPrice: 93600, retailPrice: 97200, originalPrice: 114700 },
+          { id: 'mtn_pg_317', plan_id: '317', name: '1.5TB Data', validity: '365 Days', category: 'yearly', hot: false, apiCost: 225000, agentPrice: 234000, retailPrice: 243005, originalPrice: 286750 }
         ],
         airtel: [
           { id: 'airtel_500m', plan_id: '89', name: '500MB CG', validity: '7 Days', apiCost: 500, agentPrice: 520, retailPrice: 550 },
@@ -12691,12 +12761,67 @@
     let currentAdjustingAgentId = null;
 
     const REAL_PAIRGATE_DATA_COSTS = {
-      mtn_500m: { plan_id: '14', apiCost: 260 },
-      mtn_1gb:  { plan_id: '15', apiCost: 415 },
-      mtn_2gb:  { plan_id: '16', apiCost: 830 },
-      mtn_3gb:  { plan_id: '17', apiCost: 1245 },
-      mtn_5gb:  { plan_id: '18', apiCost: 2075 },
-      mtn_10gb: { plan_id: '291', apiCost: 4500 },
+      'mtn_500m': { plan_id: '14', apiCost: 260 },
+      'mtn_1gb': { plan_id: '15', apiCost: 415 },
+      'mtn_2gb': { plan_id: '16', apiCost: 830 },
+      'mtn_3gb': { plan_id: '17', apiCost: 1245 },
+      'mtn_5gb': { plan_id: '18', apiCost: 2075 },
+      'mtn_pg_364': { plan_id: '364', apiCost: 80 },
+      'mtn_pg_365': { plan_id: '365', apiCost: 100 },
+      'mtn_pg_332': { plan_id: '332', apiCost: 200 },
+      'mtn_pg_366': { plan_id: '366', apiCost: 350 },
+      'mtn_pg_300': { plan_id: '300', apiCost: 500 },
+      'mtn_pg_316': { plan_id: '316', apiCost: 500 },
+      'mtn_pg_333': { plan_id: '333', apiCost: 500 },
+      'mtn_pg_28': { plan_id: '28', apiCost: 500 },
+      'mtn_pg_30': { plan_id: '30', apiCost: 600 },
+      'mtn_pg_297': { plan_id: '297', apiCost: 750 },
+      'mtn_pg_34': { plan_id: '34', apiCost: 750 },
+      'mtn_pg_29': { plan_id: '29', apiCost: 800 },
+      'mtn_pg_35': { plan_id: '35', apiCost: 900 },
+      'mtn_pg_367': { plan_id: '367', apiCost: 1000 },
+      'mtn_pg_37': { plan_id: '37', apiCost: 1000 },
+      'mtn_pg_315': { plan_id: '315', apiCost: 1000 },
+      'mtn_pg_31': { plan_id: '31', apiCost: 1000 },
+      'mtn_pg_40': { plan_id: '40', apiCost: 1200 },
+      'mtn_pg_42': { plan_id: '42', apiCost: 1500 },
+      'mtn_pg_318': { plan_id: '318', apiCost: 1500 },
+      'mtn_pg_33': { plan_id: '33', apiCost: 1500 },
+      'mtn_pg_296': { plan_id: '296', apiCost: 1500 },
+      'mtn_pg_293': { plan_id: '293', apiCost: 1500 },
+      'mtn_pg_368': { plan_id: '368', apiCost: 1800 },
+      'mtn_pg_329': { plan_id: '329', apiCost: 2000 },
+      'mtn_pg_331': { plan_id: '331', apiCost: 2000 },
+      'mtn_pg_292': { plan_id: '292', apiCost: 2500 },
+      'mtn_pg_320': { plan_id: '320', apiCost: 2500 },
+      'mtn_pg_319': { plan_id: '319', apiCost: 2500 },
+      'mtn_pg_294': { plan_id: '294', apiCost: 3000 },
+      'mtn_pg_330': { plan_id: '330', apiCost: 3000 },
+      'mtn_pg_290': { plan_id: '290', apiCost: 3500 },
+      'mtn_pg_286': { plan_id: '286', apiCost: 3500 },
+      'mtn_pg_327': { plan_id: '327', apiCost: 4000 },
+      'mtn_10gb': { plan_id: '291', apiCost: 4500 },
+      'mtn_pg_326': { plan_id: '326', apiCost: 4500 },
+      'mtn_pg_273': { plan_id: '273', apiCost: 5000 },
+      'mtn_pg_321': { plan_id: '321', apiCost: 5000 },
+      'mtn_pg_325': { plan_id: '325', apiCost: 6000 },
+      'mtn_pg_289': { plan_id: '289', apiCost: 6500 },
+      'mtn_pg_287': { plan_id: '287', apiCost: 7500 },
+      'mtn_pg_328': { plan_id: '328', apiCost: 8000 },
+      'mtn_pg_334': { plan_id: '334', apiCost: 9000 },
+      'mtn_pg_269': { plan_id: '269', apiCost: 10000 },
+      'mtn_pg_324': { plan_id: '324', apiCost: 10000 },
+      'mtn_pg_279': { plan_id: '279', apiCost: 11000 },
+      'mtn_pg_276': { plan_id: '276', apiCost: 14500 },
+      'mtn_pg_288': { plan_id: '288', apiCost: 16000 },
+      'mtn_pg_278': { plan_id: '278', apiCost: 18000 },
+      'mtn_pg_284': { plan_id: '284', apiCost: 24000 },
+      'mtn_pg_322': { plan_id: '322', apiCost: 30000 },
+      'mtn_pg_280': { plan_id: '280', apiCost: 35000 },
+      'mtn_pg_277': { plan_id: '277', apiCost: 40000 },
+      'mtn_pg_275': { plan_id: '275', apiCost: 75000 },
+      'mtn_pg_282': { plan_id: '282', apiCost: 90000 },
+      'mtn_pg_317': { plan_id: '317', apiCost: 225000 },
       airtel_500m: { plan_id: '89', apiCost: 500 },
       airtel_1gb:  { plan_id: '90', apiCost: 830 },
       airtel_2gb:  { plan_id: '92', apiCost: 1500 },
@@ -12726,6 +12851,14 @@
     function enforceProfitableDataPricing(cfg) {
       if (!cfg) return cfg;
       if (cfg.dataPricing) {
+        if (Array.isArray(DEFAULT_MASTER_CONFIG.dataPricing && DEFAULT_MASTER_CONFIG.dataPricing.mtn)) {
+          const existingMtn = Array.isArray(cfg.dataPricing.mtn) ? cfg.dataPricing.mtn : [];
+          const byId = new Map(existingMtn.map(p => [p.id, p]));
+          cfg.dataPricing.mtn = DEFAULT_MASTER_CONFIG.dataPricing.mtn.map(defP => {
+            const saved = byId.get(defP.id);
+            return saved ? Object.assign({}, defP, saved, { plan_id: defP.plan_id, apiCost: defP.apiCost, category: defP.category, hot: defP.hot, validity: defP.validity }) : Object.assign({}, defP);
+          });
+        }
         Object.keys(cfg.dataPricing).forEach(net => {
           const list = cfg.dataPricing[net];
           if (!Array.isArray(list)) return;
