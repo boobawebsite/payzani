@@ -10032,7 +10032,7 @@
       const allPlans = (cfg.dataPricing && cfg.dataPricing[netKey]) || [];
       const activeCat = window.currentCustomerDataCategory || 'hot';
       let plans = allPlans;
-      if (netKey === 'mtn' || netKey === 'glo' || netKey === 'airtel') {
+      if (netKey === 'mtn' || netKey === 'glo' || netKey === 'airtel' || netKey === 'mobile9') {
         if (activeCat === 'hot') {
           plans = allPlans.filter(p => p.hot);
         } else {
@@ -12838,8 +12838,34 @@
           { id: 'glo_pg_236', plan_id: '236', name: '1000GB Mega Plan', validity: '365 Days', category: 'yearly', hot: false, apiCost: 150000, agentPrice: 156000, retailPrice: 162000, originalPrice: 191160 }
         ],
         mobile9: [
-          { id: '9mob_1gb', plan_id: '129', name: '1.0GB SME', validity: '30 Days', apiCost: 515, agentPrice: 535, retailPrice: 560 },
-          { id: '9mob_2gb', plan_id: '131', name: '2.0GB SME', validity: '30 Days', apiCost: 1030, agentPrice: 1070, retailPrice: 1120 }
+          { id: '9mob_pg_128', plan_id: '128', name: '500MB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 260, agentPrice: 275, retailPrice: 285, originalPrice: 340 },
+          { id: '9mob_1gb', plan_id: '129', name: '1GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 515, agentPrice: 540, retailPrice: 560, originalPrice: 670 },
+          { id: '9mob_pg_130', plan_id: '130', name: '1.5GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 750, agentPrice: 780, retailPrice: 810, originalPrice: 960 },
+          { id: '9mob_2gb', plan_id: '131', name: '2GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 1030, agentPrice: 1075, retailPrice: 1115, originalPrice: 1320 },
+          { id: '9mob_pg_132', plan_id: '132', name: '3GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 1545, agentPrice: 1610, retailPrice: 1670, originalPrice: 1980 },
+          { id: '9mob_pg_133', plan_id: '133', name: '4GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 2060, agentPrice: 2145, retailPrice: 2225, originalPrice: 2630 },
+          { id: '9mob_pg_134', plan_id: '134', name: '4.5GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 2180, agentPrice: 2270, retailPrice: 2355, originalPrice: 2780 },
+          { id: '9mob_pg_135', plan_id: '135', name: '5GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 2575, agentPrice: 2680, retailPrice: 2785, originalPrice: 3290 },
+          { id: '9mob_pg_136', plan_id: '136', name: '7.5GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 3700, agentPrice: 3850, retailPrice: 4000, originalPrice: 4720 },
+          { id: '9mob_pg_137', plan_id: '137', name: '10GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 5150, agentPrice: 5360, retailPrice: 5565, originalPrice: 6570 },
+          { id: '9mob_pg_138', plan_id: '138', name: '11GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 5665, agentPrice: 5895, retailPrice: 6120, originalPrice: 7230 },
+          { id: '9mob_pg_139', plan_id: '139', name: '15GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 7725, agentPrice: 8035, retailPrice: 8345, originalPrice: 9850 },
+          { id: '9mob_pg_140', plan_id: '140', name: '20GB (SME)', validity: '30 Days', category: 'monthly', hot: true, apiCost: 10300, agentPrice: 10715, retailPrice: 11125, originalPrice: 13130 },
+          { id: '9mob_pg_188', plan_id: '188', name: '40MB', validity: '1 Day', category: 'daily', hot: false, apiCost: 50, agentPrice: 55, retailPrice: 65, originalPrice: 80 },
+          { id: '9mob_pg_187', plan_id: '187', name: '83MB + 50MB Social', validity: '1 Day', category: 'daily', hot: false, apiCost: 100, agentPrice: 105, retailPrice: 110, originalPrice: 130 },
+          { id: '9mob_pg_178', plan_id: '178', name: '150MB + 100MB Night Data', validity: '1 Day', category: 'daily', hot: false, apiCost: 150, agentPrice: 160, retailPrice: 165, originalPrice: 200 },
+          { id: '9mob_pg_177', plan_id: '177', name: '200MB Social Plan', validity: '7 Days', category: 'weekly', hot: false, apiCost: 200, agentPrice: 210, retailPrice: 220, originalPrice: 260 },
+          { id: '9mob_pg_391', plan_id: '391', name: '250MB', validity: '1 Day', category: 'daily', hot: false, apiCost: 200, agentPrice: 210, retailPrice: 220, originalPrice: 260 },
+          { id: '9mob_pg_186', plan_id: '186', name: '650MB + 100MB Socials', validity: '7 Days', category: 'weekly', hot: false, apiCost: 500, agentPrice: 520, retailPrice: 540, originalPrice: 640 },
+          { id: '9mob_pg_185', plan_id: '185', name: '2GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1000, agentPrice: 1040, retailPrice: 1080, originalPrice: 1280 },
+          { id: '9mob_pg_181', plan_id: '181', name: '2.3GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1200, agentPrice: 1250, retailPrice: 1300, originalPrice: 1540 },
+          { id: '9mob_pg_396', plan_id: '396', name: '3.2GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: '9mob_pg_397', plan_id: '397', name: '3.4GB', validity: '7 Days', category: 'weekly', hot: false, apiCost: 1500, agentPrice: 1560, retailPrice: 1620, originalPrice: 1920 },
+          { id: '9mob_pg_180', plan_id: '180', name: '4.5GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2000, agentPrice: 2080, retailPrice: 2160, originalPrice: 2550 },
+          { id: '9mob_pg_179', plan_id: '179', name: '5.2GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 2500, agentPrice: 2600, retailPrice: 2700, originalPrice: 3190 },
+          { id: '9mob_pg_184', plan_id: '184', name: '6.2GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 3000, agentPrice: 3120, retailPrice: 3240, originalPrice: 3830 },
+          { id: '9mob_pg_183', plan_id: '183', name: '8.4GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 4000, agentPrice: 4160, retailPrice: 4320, originalPrice: 5100 },
+          { id: '9mob_pg_182', plan_id: '182', name: '11.4GB', validity: '30 Days', category: 'monthly', hot: false, apiCost: 5000, agentPrice: 5200, retailPrice: 5400, originalPrice: 6380 }
         ]
       },
       airtimeDiscounts: {
@@ -13047,8 +13073,34 @@
       'glo_pg_239': { plan_id: '239', apiCost: 60000 },
       'glo_pg_233': { plan_id: '233', apiCost: 75000 },
       'glo_pg_236': { plan_id: '236', apiCost: 150000 },
+      '9mob_pg_128': { plan_id: '128', apiCost: 260 },
       '9mob_1gb': { plan_id: '129', apiCost: 515 },
-      '9mob_2gb': { plan_id: '131', apiCost: 1030 }
+      '9mob_pg_130': { plan_id: '130', apiCost: 750 },
+      '9mob_2gb': { plan_id: '131', apiCost: 1030 },
+      '9mob_pg_132': { plan_id: '132', apiCost: 1545 },
+      '9mob_pg_133': { plan_id: '133', apiCost: 2060 },
+      '9mob_pg_134': { plan_id: '134', apiCost: 2180 },
+      '9mob_pg_135': { plan_id: '135', apiCost: 2575 },
+      '9mob_pg_136': { plan_id: '136', apiCost: 3700 },
+      '9mob_pg_137': { plan_id: '137', apiCost: 5150 },
+      '9mob_pg_138': { plan_id: '138', apiCost: 5665 },
+      '9mob_pg_139': { plan_id: '139', apiCost: 7725 },
+      '9mob_pg_140': { plan_id: '140', apiCost: 10300 },
+      '9mob_pg_188': { plan_id: '188', apiCost: 50 },
+      '9mob_pg_187': { plan_id: '187', apiCost: 100 },
+      '9mob_pg_178': { plan_id: '178', apiCost: 150 },
+      '9mob_pg_177': { plan_id: '177', apiCost: 200 },
+      '9mob_pg_391': { plan_id: '391', apiCost: 200 },
+      '9mob_pg_186': { plan_id: '186', apiCost: 500 },
+      '9mob_pg_185': { plan_id: '185', apiCost: 1000 },
+      '9mob_pg_181': { plan_id: '181', apiCost: 1200 },
+      '9mob_pg_396': { plan_id: '396', apiCost: 1500 },
+      '9mob_pg_397': { plan_id: '397', apiCost: 1500 },
+      '9mob_pg_180': { plan_id: '180', apiCost: 2000 },
+      '9mob_pg_179': { plan_id: '179', apiCost: 2500 },
+      '9mob_pg_184': { plan_id: '184', apiCost: 3000 },
+      '9mob_pg_183': { plan_id: '183', apiCost: 4000 },
+      '9mob_pg_182': { plan_id: '182', apiCost: 5000 }
     };
 
     const REAL_JAP_RATES_USD_PER_1K = {
@@ -13069,7 +13121,7 @@
     function enforceProfitableDataPricing(cfg) {
       if (!cfg) return cfg;
       if (cfg.dataPricing) {
-        ['mtn', 'glo', 'airtel'].forEach(netKey => {
+        ['mtn', 'glo', 'airtel', 'mobile9'].forEach(netKey => {
           if (Array.isArray(DEFAULT_MASTER_CONFIG.dataPricing && DEFAULT_MASTER_CONFIG.dataPricing[netKey])) {
             const existing = Array.isArray(cfg.dataPricing[netKey]) ? cfg.dataPricing[netKey] : [];
             const byId = new Map(existing.map(p => [p.id, p]));
