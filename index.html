@@ -12611,11 +12611,11 @@
           { id: 'yt_sub_500', name: '500 Subscribers', category: 'subscribers', qty: 500, type: 'Subscribers', serviceId: '9186', origPrice: 2800, retailPrice: 1500 },
           { id: 'yt_sub_1k', name: '1,000 Subscribers', category: 'subscribers', qty: 1000, type: 'Subscribers', serviceId: '9186', origPrice: 5500, retailPrice: 2900 },
           { id: 'yt_sub_2k', name: '2,000 Subscribers', category: 'subscribers', qty: 2000, type: 'Subscribers', serviceId: '9186', origPrice: 10500, retailPrice: 5600 },
-          { id: 'yt_viw_1k', name: '1,000 High-Retention Views', category: 'views', qty: 1000, type: 'Views', serviceId: '8040', origPrice: 1200, retailPrice: 600 },
-          { id: 'yt_viw_3k', name: '3,000 High-Retention Views', category: 'views', qty: 3000, type: 'Views', serviceId: '8040', origPrice: 3200, retailPrice: 1700 },
-          { id: 'yt_viw_5k', name: '5,000 High-Retention Views', category: 'views', qty: 5000, type: 'Views', serviceId: '8040', origPrice: 5000, retailPrice: 2700 },
-          { id: 'yt_lik_500', name: '500 Video Likes', category: 'likes', qty: 500, type: 'Likes', serviceId: '2132', origPrice: 1000, retailPrice: 500 },
-          { id: 'yt_lik_1k', name: '1,000 Video Likes', category: 'likes', qty: 1000, type: 'Likes', serviceId: '2132', origPrice: 1800, retailPrice: 950 },
+          { id: 'yt_viw_1k', name: '1,000 High-Retention Views', category: 'views', qty: 1000, type: 'Views', serviceId: '8040', origPrice: 1800, retailPrice: 1200 },
+          { id: 'yt_viw_3k', name: '3,000 High-Retention Views', category: 'views', qty: 3000, type: 'Views', serviceId: '8040', origPrice: 4800, retailPrice: 3400 },
+          { id: 'yt_viw_5k', name: '5,000 High-Retention Views', category: 'views', qty: 5000, type: 'Views', serviceId: '8040', origPrice: 7500, retailPrice: 5500 },
+          { id: 'yt_lik_500', name: '500 Video Likes', category: 'likes', qty: 500, type: 'Likes', serviceId: '2132', origPrice: 1300, retailPrice: 850 },
+          { id: 'yt_lik_1k', name: '1,000 Video Likes', category: 'likes', qty: 1000, type: 'Likes', serviceId: '2132', origPrice: 2400, retailPrice: 1600 },
           { id: 'yt_com_25', name: '25 Custom Comments', category: 'comments', qty: 25, type: 'Comments', serviceId: '10217', origPrice: 1200, retailPrice: 650 }
         ],
         'Facebook': [
@@ -12708,31 +12708,66 @@
       '9mob_2gb': { plan_id: '131', apiCost: 1030 }
     };
 
+    const REAL_JAP_RATES_USD_PER_1K = {
+      '6330': 0.375, '1788': 0.0975, '1633': 0.0012, '10314': 0.375,
+      '10465': 1.0, '10330': 0.325, '8526': 0.023, '6473': 5.0,
+      '9186': 0.625, '8040': 0.525, '2132': 0.7125, '10217': 2.125,
+      '9548': 0.2125, '4350': 0.1118, '8953': 0.03, '1998': 3.0225,
+      '9011': 0.375, '9013': 0.275, '8860': 0.125
+    };
+
+    function getBoosterEstimatedNgnCost(p) {
+      const rate = REAL_JAP_RATES_USD_PER_1K[String(p.serviceId || '')];
+      if (!rate) return Number(p.apiCost || 0);
+      const qty = Number(p.qty || 1000);
+      return Math.max(25, Math.ceil((rate * (qty / 1000) * 1700)));
+    }
+
     function enforceProfitableDataPricing(cfg) {
-      if (!cfg || !cfg.dataPricing) return cfg;
-      Object.keys(cfg.dataPricing).forEach(net => {
-        const list = cfg.dataPricing[net];
-        if (!Array.isArray(list)) return;
-        list.forEach(p => {
-          const liveSpec = REAL_PAIRGATE_DATA_COSTS[p.id];
-          if (liveSpec) {
-            p.apiCost = liveSpec.apiCost;
-            p.plan_id = liveSpec.plan_id;
-          }
-          const cost = Number(p.apiCost || 0);
-          if (cost > 0) {
-            if (!p.agentPrice || Number(p.agentPrice) <= cost) {
-              p.agentPrice = Math.ceil((cost * 1.04) / 5) * 5;
+      if (!cfg) return cfg;
+      if (cfg.dataPricing) {
+        Object.keys(cfg.dataPricing).forEach(net => {
+          const list = cfg.dataPricing[net];
+          if (!Array.isArray(list)) return;
+          list.forEach(p => {
+            const liveSpec = REAL_PAIRGATE_DATA_COSTS[p.id];
+            if (liveSpec) {
+              p.apiCost = liveSpec.apiCost;
+              p.plan_id = liveSpec.plan_id;
             }
-            if (!p.retailPrice || Number(p.retailPrice) <= cost) {
-              p.retailPrice = Math.ceil((cost * 1.08) / 5) * 5;
+            const cost = Number(p.apiCost || 0);
+            if (cost > 0) {
+              if (!p.agentPrice || Number(p.agentPrice) <= cost) {
+                p.agentPrice = Math.ceil((cost * 1.04) / 5) * 5;
+              }
+              if (!p.retailPrice || Number(p.retailPrice) <= cost) {
+                p.retailPrice = Math.ceil((cost * 1.08) / 5) * 5;
+              }
+              if (!p.originalPrice || Number(p.originalPrice) <= Number(p.retailPrice)) {
+                p.originalPrice = Math.ceil((Number(p.retailPrice) * 1.18) / 10) * 10;
+              }
             }
-            if (!p.originalPrice || Number(p.originalPrice) <= Number(p.retailPrice)) {
-              p.originalPrice = Math.ceil((Number(p.retailPrice) * 1.18) / 10) * 10;
-            }
-          }
+          });
         });
-      });
+      }
+      if (cfg.boosterPricing) {
+        Object.keys(cfg.boosterPricing).forEach(plat => {
+          const list = cfg.boosterPricing[plat];
+          if (!Array.isArray(list)) return;
+          list.forEach(p => {
+            const estCost = getBoosterEstimatedNgnCost(p);
+            if (estCost > 0) {
+              p.apiCost = estCost;
+              if (!p.retailPrice || Number(p.retailPrice) <= estCost) {
+                p.retailPrice = Math.ceil((estCost * 1.20) / 50) * 50;
+              }
+              if (!p.origPrice || Number(p.origPrice) <= Number(p.retailPrice)) {
+                p.origPrice = Math.ceil((Number(p.retailPrice) * 1.35) / 50) * 50;
+              }
+            }
+          });
+        });
+      }
       return cfg;
     }
 
@@ -13348,7 +13383,7 @@
         <div class="admin-pricing-plan-row" style="background: #0B0B10; border: 1px solid #1E1E28; border-radius: 8px; padding: 8px 10px; display: grid; grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr)); align-items: center; gap: 6px; font-size: 11px;">
           <div class="admin-pricing-plan-meta" style="min-width: 0;">
             <div style="color: #FFFFFF; font-weight: 700;">${escapeHtml(p.name)}</div>
-            <div style="color: #EC4899; font-size: 9px; text-transform: capitalize;">${escapeHtml(p.category || p.type || '')}</div>
+            <div style="color: #EC4899; font-size: 9px; text-transform: capitalize;">${escapeHtml(p.category || p.type || '')} &bull; Est. Cost: ₦${getBoosterEstimatedNgnCost(p).toLocaleString()}</div>
           </div>
           <div>
             <div style="font-size: 8px; color: #9CA3AF;">Original <s>MSRP</s></div>
