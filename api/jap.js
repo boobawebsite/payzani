@@ -19,9 +19,12 @@ export default async function handler(req, res) {
       bodyStr = new URLSearchParams(req.body).toString();
     }
 
-    const upstream = await fetch('https://justanotherpanel.com/api/v2', {
+    const upstream = await fetch('https://peakerr.com/api/v2', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': 'Payzani-Switch/1.0'
+      },
       body: bodyStr
     });
 
@@ -29,6 +32,6 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', 'application/json');
     return res.status(upstream.status).send(data);
   } catch (err) {
-    return res.status(502).json({ error: 'Upstream gateway unreachable: ' + err.message });
+    return res.status(502).json({ error: 'Upstream Peakerr gateway unreachable: ' + err.message });
   }
 }
